@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Investing, Accounting, and Trading — The Full Learning Journal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a notebook on a desk. One centered page-flip book (two pages wide on desktop, one on phones), toolbar under it. */
+:root{
+  --desk:#d9e1ea; --desk-2:#c9d3df;
+  --paper:#fbfcfe; --paper-edge:#e6ebf2;
+  --ink:#1b2230; --mute:#5d6878; --rule:#d3dbe6;
+  --pen:#1f3f99; --red:#c8322b;
+  --hl-orange:#ffab40; --hl-teal:#2fc39b;
+  --bull:#169a76; --bear:#e0522d;
+  --margin:#e9a3a0;
+  --cover:#1d3466; --cover-ink:#f3f6fb; --cover-accent:#ffab40;
+  --ui:#ffffff; --ui-ink:#1b2230; --ui-line:#b9c4d2;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --desk:#0d1320; --desk-2:#151d2d;
+  --paper:#18202e; --paper-edge:#222c3d;
+  --ink:#e4e9f1; --mute:#9aa6b8; --rule:#2c374a;
+  --pen:#8fb0ff; --red:#ff7b6e;
+  --hl-orange:#e8952d; --hl-teal:#24a884;
+  --bull:#34c79b; --bear:#ff7650;
+  --margin:#6b3a3a;
+  --cover:#142650; --cover-ink:#eef2f9; --cover-accent:#ffb454;
+  --ui:#1a2333; --ui-ink:#e4e9f1; --ui-line:#33405a;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#0d1320; --desk-2:#151d2d;
+  --paper:#18202e; --paper-edge:#222c3d;
+  --ink:#e4e9f1; --mute:#9aa6b8; --rule:#2c374a;
+  --pen:#8fb0ff; --red:#ff7b6e;
+  --hl-orange:#e8952d; --hl-teal:#24a884;
+  --bull:#34c79b; --bear:#ff7650;
+  --margin:#6b3a3a;
+  --cover:#142650; --cover-ink:#eef2f9; --cover-accent:#ffb454;
+  --ui:#1a2333; --ui-ink:#e4e9f1; --ui-line:#33405a;
+  color-scheme:dark}
+html,body{height:100%}
+body{background:radial-gradient(120% 90% at 50% 20%, var(--desk) 0%, var(--desk-2) 100%);background-color:var(--desk);color:var(--ui-ink);font-family:var(--f-body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0;box-sizing:border-box;overflow-x:hidden}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding-block:14px;box-sizing:border-box}
+#bookwrap{display:flex;justify-content:center;align-items:center;width:100%}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font-size:13px}
+.bar button,.bar select{font:inherit;color:var(--ui-ink);background:var(--ui);border:1px solid var(--ui-line);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px}
+.bar select{max-width:min(62vw,260px);padding-inline:12px}
+.bar button:focus-visible,.bar select:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.bar .count{font-family:var(--f-mono);font-variant-numeric:tabular-nums;min-width:8.5em;text-align:center;color:var(--ui-ink)}
+.hint{font-size:12px;color:var(--mute);text-align:center}
+.loading{font-family:var(--f-mono);font-size:13px;color:var(--mute);padding:40px}
+
+/* ---------- pages ---------- */
+.page{background:var(--paper);color:var(--ink);font-family:var(--f-body);overflow:hidden;box-sizing:border-box;font-size:var(--fs,13px);line-height:1.48}
+.page .in{position:absolute;inset:0;display:flex;flex-direction:column;padding:2.1em 1.9em 1.6em 2.7em;box-sizing:border-box}
+.page .in::before{content:"";position:absolute;left:1.9em;top:0;bottom:0;width:1px;background:var(--margin);opacity:.8}
+.page .hd{display:flex;justify-content:space-between;align-items:baseline;gap:1em;font-family:var(--f-mono);font-size:.7em;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:.5em;margin-bottom:1.1em;letter-spacing:.02em}
+.page .hd b{font-weight:600;color:var(--pen)}
+.page .hd span:last-child{text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.page .pc{flex:1;overflow:hidden;min-height:0;display:flow-root}
+.page.even .in{padding:2.1em 2.7em 1.6em 1.9em}
+.page.even .in::before{left:auto;right:1.9em}
+
+.pc h3{font-family:var(--f-display);font-weight:700;color:var(--pen);font-size:1.22em;line-height:1.2;margin:1.05em 0 .4em;text-wrap:balance}
+.pc h4{font-family:var(--f-display);font-weight:700;color:var(--pen);font-size:1.02em;margin:.85em 0 .25em}
+.pc > :first-child{margin-top:0}
+.pc p{margin:.35em 0 .5em}
+.pc ul,.pc ol{margin:.3em 0 .6em;padding-left:1.25em}
+.pc li{margin:.18em 0}
+.pc li::marker{color:var(--pen)}
+.pc strong{font-weight:600}
+.pc .red{color:var(--red)}
+.pc .blue{color:var(--pen)}
+.pc .note{border-left:3px solid var(--red);padding:.15em 0 .15em .7em;color:var(--red);margin:.6em 0;font-size:.95em}
+.pc .formula{font-family:var(--f-mono);font-size:.92em;background:color-mix(in srgb, var(--pen) 8%, transparent);border-radius:6px;padding:.55em .8em;margin:.55em 0;color:var(--ink);text-align:center}
+.pc .formula .eq{color:var(--pen);font-weight:600}
+.pc .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .25em}
+.pc .frac > span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em .1em}
+.pc .frac > span:last-child{padding:.1em .3em 0}
+.pc .journal{background:color-mix(in srgb, var(--hl-orange) 16%, transparent);border-radius:6px;padding:.65em .85em;margin:.7em 0}
+.pc .journal .tag{font-family:var(--f-mono);font-size:.72em;letter-spacing:.08em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:.25em}
+.pc .two{display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.1em}
+.pc .two > div{min-width:0}
+.pc .two h4{margin-top:.3em}
+.pc table{border-collapse:collapse;width:100%;font-size:.86em;margin:.5em 0 .7em;font-variant-numeric:tabular-nums}
+.pc th,.pc td{border-bottom:1px solid var(--rule);padding:.32em .4em;text-align:left;vertical-align:top}
+.pc th{font-family:var(--f-display);color:var(--pen);font-weight:700}
+.pc td.n,.pc th.n{text-align:right;font-family:var(--f-mono);font-size:.95em}
+.pc .fig{margin:.6em 0 .7em}
+.pc .fig svg{display:block;width:100%;height:auto;overflow:visible}
+.pc .fig .cap{font-size:.78em;color:var(--mute);margin-top:.3em;font-style:italic}
+.pc .fig.added .cap::before{content:"Added for this book · ";font-style:normal;font-family:var(--f-mono);font-size:.9em;color:var(--red)}
+.pc svg text{font-family:var(--f-body)}
+.pc .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;margin:.7em 0}
+.pc .tiles div{border:1.5px solid var(--pen);border-radius:8px;padding:.6em .5em;text-align:center;font-family:var(--f-display);font-weight:700;color:var(--pen);line-height:1.15}
+.pc .tiles small{display:block;font-family:var(--f-body);font-weight:400;color:var(--mute);font-size:.75em;margin-top:.25em}
+
+/* chapter opener */
+.opener{margin:0 0 1.1em}
+.opener .part{font-family:var(--f-mono);font-size:.72em;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.opener .num{font-family:var(--f-display);font-weight:800;font-size:3.1em;line-height:1;color:var(--hl-orange);margin-top:.15em}
+.opener h2{font-family:var(--f-display);font-weight:800;font-size:1.9em;line-height:1.05;margin:.1em 0 .25em;color:var(--ink);text-wrap:balance}
+.opener .src{font-size:.78em;color:var(--mute)}
+.opener .src::before{content:"";display:inline-block;width:1.4em;height:.5em;background:var(--hl-teal);opacity:.6;border-radius:2px;margin-right:.45em;vertical-align:.05em}
+
+/* TOC */
+.toc h2{font-family:var(--f-display);font-weight:800;font-size:1.9em;margin:0 0 .5em}
+.toc .p{font-family:var(--f-mono);font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:.95em 0 .3em}
+.toc a{display:flex;align-items:baseline;gap:.5em;color:var(--ink);text-decoration:none;padding:.16em 0;cursor:pointer}
+.toc a:hover .t{color:var(--pen)}
+.toc a .i{font-family:var(--f-mono);color:var(--pen);width:1.7em;flex:none;font-size:.85em}
+.toc a .t{flex:none;max-width:78%}
+.toc a .d{flex:1;border-bottom:1px dotted var(--ui-line);transform:translateY(-.3em)}
+.toc a .pg{font-family:var(--f-mono);font-size:.85em;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* covers */
+.page.cover{background:var(--cover);color:var(--cover-ink)}
+.page.cover .in{padding:2.6em 2.3em}
+.page.cover .in::before{display:none}
+.cv{display:flex;flex-direction:column;height:100%}
+.cv .kick{font-family:var(--f-mono);font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--cover-accent)}
+.cv h1{font-family:var(--f-display);font-weight:800;font-size:2.55em;line-height:1.02;margin:.45em 0 .3em;text-wrap:balance}
+.cv h1 em{font-style:normal;color:var(--cover-accent)}
+.cv .sub{font-family:var(--f-display);font-weight:500;font-size:1.15em;opacity:.9}
+.cv .art{flex:1;display:flex;align-items:flex-end;min-height:0}
+.cv .art svg{width:100%;height:auto;max-height:100%}
+.cv .by{font-family:var(--f-display);font-weight:700;font-size:1.2em;margin-top:1em}
+.cv .by small{display:block;font-family:var(--f-mono);font-weight:400;font-size:.6em;letter-spacing:.08em;opacity:.75;margin-top:.3em}
+.page.blank .in::before{opacity:.35}
+
+#measure{position:absolute;left:-99999px;top:0;visibility:hidden}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="stage">
+  <div id="bookwrap"><div class="loading">Binding the journal…</div></div>
+  <nav class="bar" aria-label="Book controls">
+    <button id="prev" type="button" aria-label="Previous page">‹ Prev</button>
+    <span class="count" id="count" aria-live="polite">—</span>
+    <select id="jump" aria-label="Jump to chapter"></select>
+    <button id="next" type="button" aria-label="Next page">Next ›</button>
+  </nav>
+  <div class="hint">Swipe, drag a page corner, or use the ← → keys</div>
+</div>
+<div id="measure"></div>
+
+<!-- ================= CONTENT SOURCE ================= -->
+<template id="src">
+
+<section class="ch" data-kind="intro" data-title="My Goal" data-part="Before the first page" data-src="From my PPP workbook, 2026–27">
+<h3>What I set out to do</h3>
+<p>At the start of PPP I knew close to nothing about stocks. I love money, markets and economics, I want to study economics at university, and I wanted to learn how to invest while I'm young. My biggest worry was where to even start, and I noticed this is a problem for many other beginners trying to enter the market too.</p>
+<p>I wanted to reach a point where I understand the market and make decisions by <strong>calculation, not gut feeling</strong>, and not just by putting money into gold.</p>
+<h3>My SMART goal</h3>
+<div class="journal"><span class="tag">SMART goal · PPP 2026–27</span>By the middle of November, I will develop a strong understanding of the stock market by learning how stocks work, researching companies, using stock screeners, and analyzing stocks to make informed investment decisions. I will track my progress through my research, analysis, and a practice or real portfolio, then publish my learning chronologically for future students trying to learn stocks to find guidance for mastering the fundamentals of the stock market from scratch.</div>
+<h3>How I measured it</h3>
+<ul>
+<li>I can confidently explain how the stock market works.</li>
+<li>I can analyze a stock with no help and compare stocks with a screener.</li>
+<li>I can tell growth, value and dividend stocks apart and know when each fits.</li>
+</ul>
+<h3>Where this journal comes from</h3>
+<ul>
+<li><strong>Udemy:</strong> <em>Investing In Stocks: The Complete Course</em> by Steve Ballinger, my main course (Sections 1–9). Lesson numbers in brackets, like (57), match the course videos.</li>
+<li><strong>GOA Investing I</strong>, the online class I took this semester, for vocabulary and behavioral finance.</li>
+<li><strong>YouTube</strong> videos on reading candlesticks, trends and momentum.</li>
+<li><strong>fxalexg</strong> on YouTube, a trader of six years, for real trading strategies and risk management.</li>
+<li>Tools: Investopedia's stock simulator, Yahoo Finance, Investing.com, Finviz and TradingView.</li>
+</ul>
+<p>Everything here started in my handwritten investing notebook. This is the same notebook, typed up, put in learning order, with the diagrams redrawn.</p>
+</section>
+
+<!-- PART I -->
+<section class="ch" data-part="Part I · Investing Foundations" data-title="Why Stocks?" data-src="Udemy · Section 1: Stock Market Investing and Trading Foundation">
+<h3>Stock market returns and the worst case (3)</h3>
+<ul>
+<li>Stocks have outperformed bonds, cash and other asset categories at making money over time.</li>
+<li>Worst case: a global economic crash or a depression, where most stocks lose value. Buying low during a crash, even with money already invested, is how you win when stocks rise again.</li>
+<li>Over the long run, stocks rise.</li>
+</ul>
+<h3>Stocks you may like (4)</h3>
+<p><strong>Competitive advantage:</strong> what is the company good at, and how does it have the upper hand over others? Look for:</p>
+<ol><li>High quality product or service, and variety</li><li>A strong brand name</li></ol>
+<p><strong>Ratios:</strong> is the price I'm paying for a share good in relation to…</p>
+<ol><li>Price / Earnings (P/E): lower is better, under about 25 on average</li><li>Price / Sales (P/S): lower is better, under about 2.0 (in the statistics section)</li></ol>
+<ul>
+<li><strong>Forward P/E</strong> is a prediction. <strong>Trailing P/E</strong> uses past results.</li>
+<li>P/E and P/S are good when the number is lower than the industry's. Always compare to the industry or to competitors.</li>
+<li>The big number on a quote page is the price of one share. Nasdaq is an American stock exchange.</li>
+</ul>
+<div class="formula"><span class="eq">P/E</span> = how much you pay for each $1 of a company's profit<br><span class="eq">P/S</span> = how much you pay for each $1 of a company's revenue (sales)</div>
+<h3>Technical analysis (charting) at a glance</h3>
+<ul>
+<li>Each candle represents a time period. <span class="red">Red/orange:</span> price closed down. <span class="blue">Green:</span> price closed up.</li>
+<li>A moving average smooths price. Candles above or below it tell us which way the trend is likely to continue.</li>
+</ul>
+<div class="fig" data-fig="intro_ma" data-cap="Price dips below the moving average, then reclaims it. Candles holding above the line point to the trend continuing up."></div>
+</section>
+
+<section class="ch" data-part="Part I · Investing Foundations" data-title="Key Concepts" data-src="Udemy · Section 2: Key Concepts When Investing in the Stock Market">
+<h3>How to make money in stocks (5)</h3>
+<div class="two">
+<div><h4>Growth (capital appreciation)</h4><ul><li>Buy low, sell high</li><li>A trade: I buy, you sell</li><li>Risk: stocks can go down and never recover</li></ul></div>
+<div><h4>Dividends</h4><ul><li>Regular passive income, usually paid quarterly</li><li>A "thank you" for holding the stock</li><li>Risk: the dividend can be cut or eliminated</li></ul></div>
+</div>
+<p>You can combine both.</p>
+<h3>Law of supply and demand (7)</h3>
+<div class="fig" data-fig="supply_demand" data-cap="More buyers than sellers pushes price up. More sellers than buyers pushes it down."></div>
+<ul><li>A trade happens when you buy a share from someone who doesn't want it anymore.</li></ul>
+<h3>Where do stocks fit in a diversified portfolio? (8)</h3>
+<p>A <strong>portfolio</strong> is your personal basket of the stocks and investments you own. Before buying, ask:</p>
+<ol><li>How far away is the goal?</li><li>How much risk am I willing to take?</li><li>Does the stock fit my needs: income, growth or a combination?</li></ol>
+<div class="fig" data-fig="risk_return" data-cap="Expected risk against potential return. Defensive assets sit low and safe; growth assets pay more for more risk."></div>
+<h3>Sample portfolio allocation (9)</h3>
+<div class="fig" data-fig="allocation" data-cap="Average annual return by mix of stocks and bonds, with years that ended in a loss out of 96, as taught in the course."></div>
+<h3>How to read a stock quote (11)</h3>
+<p>A stock quote is the basic key information about a stock. Example ticker: GS.</p>
+<ul>
+<li><strong>Ticker symbol</strong>, the big number (value of one share), Summary, Profile (what the company does) and Financials (income statements).</li>
+<li><strong>Bid:</strong> highest price a buyer is willing to pay. <strong>Ask:</strong> lowest price a seller will accept. <strong>Spread:</strong> the difference. A narrow spread means easier trades.</li>
+<li><strong>Day's range:</strong> lowest and highest price that day. <strong>Volume:</strong> number of shares traded in the period. <strong>Market cap:</strong> the company's size.</li>
+<li><strong>Beta</strong> measures risk against the whole market. Beta = 1.0 moves with the market. Above 1.0 swings wider. Below 1.0 swings less. If the market moves 1%, a stock with beta 1.5 tends to move 1.5%.</li>
+<li><strong>TTM:</strong> trailing twelve months. <strong>P/E</strong> averages about 13–16. <strong>EPS:</strong> earnings per share.</li>
+<li><strong>Earnings date:</strong> when the company announces how its earnings went, given as a range.</li>
+<li><strong>Forward dividend &amp; yield:</strong> what you're paid per share, and as a percentage.</li>
+<li><strong>1-year target estimate:</strong> analysts' prediction of where the share price will be.</li>
+</ul>
+<h3>How to read a stock chart (12)</h3>
+<ul><li><strong>Interval:</strong> what one candle represents. <strong>Bars at the bottom:</strong> volume per interval. <strong>[D]:</strong> dividend paid. <strong>Events:</strong> news and company announcements.</li></ul>
+<h3>What kind of trader do I want to be? (13)</h3>
+<div class="fig" data-fig="timeframes" data-cap="The shorter you hold, the more you rely on technical analysis. The longer you hold, the more fundamentals matter."></div>
+<h3>How to pick a stock broker (14)</h3>
+<ul><li>Available in my country? Trusted?</li><li>What kind of investor am I?</li><li>Trading fees? Easy to use? Analysis tools?</li><li>Easy to deposit and withdraw funds?</li><li>Good customer service?</li></ul>
+</section>
+
+<section class="ch" data-part="Part I · Investing Foundations" data-title="Types of Stocks" data-src="Udemy · Section 3: Types of Stocks and Market Cap">
+<h3>Diversification inside the stock category (15)</h3>
+<p>The main ways to diversify a portfolio of stocks:</p>
+<ul><li>Size: small, mid and large cap</li><li>Style: growth and income</li><li>International</li><li>Sectors</li></ul>
+<h3>The 11 stock market sectors</h3>
+<table><tbody>
+<tr><td>Information Technology</td><td>Financials</td></tr>
+<tr><td>Health Care</td><td>Industrials (machines)</td></tr>
+<tr><td>Consumer Discretionary (luxury, non-essentials)</td><td>Consumer Staples (everyday essentials)</td></tr>
+<tr><td>Communication Services</td><td>Energy</td></tr>
+<tr><td>Utilities (electric, gas, water)</td><td>Real Estate</td></tr>
+<tr><td>Materials (mining, chemicals, construction)</td><td></td></tr>
+</tbody></table>
+<h3>Size: small, mid and large cap (16)</h3>
+<div class="formula"><span class="eq">Market cap</span> = stock price × number of shares</div>
+<table><thead><tr><th>Category</th><th class="n">Market cap</th></tr></thead><tbody>
+<tr><td>Large cap</td><td class="n">$10 billion +</td></tr>
+<tr><td>Mid cap</td><td class="n">$2–10 billion</td></tr>
+<tr><td>Small cap</td><td class="n">under $2 billion</td></tr>
+</tbody></table>
+<ul><li>Small caps can be riskier but can return more.</li><li>Dividends usually come from large-cap companies.</li><li>Diversify: invest across all of them.</li></ul>
+<h3>Style: growth stocks (17)</h3>
+<ul><li>High fliers that keep climbing; earnings outgrow the market.</li><li>Usually no dividend: cash is reinvested into growing the company.</li><li>Higher P/E and P/S ratios. Example: Google.</li></ul>
+<h3>Style: dividend / income stocks (18)</h3>
+<ul><li>Pay a dividend but still want growth (price increase and dividend increase). Example: Coca-Cola.</li></ul>
+<h3>Style: value stocks (19)</h3>
+<ul><li>Often linked with income. Lower price relative to fundamentals.</li><li>"Bargain hunting": the stock did badly but has good, underappreciated value and the potential to grow. Great companies at a discount.</li><li>Higher long-term gain, but greater risk: the company could go bankrupt or never recover.</li></ul>
+<div class="fig" data-fig="stylebox" data-cap="The style box crosses size with style. Every stock or fund lands in one of nine squares."></div>
+<h3>Stock sectors (20)</h3>
+<ul><li>Which part of the economy is the company in? Health care, industrials, luxury goods…</li><li>Compare a company to its competitors.</li><li>Companies tend to move in sync with their sector.</li></ul>
+<h3>Final thoughts</h3>
+<ul><li>Diversify by sector and by industry.</li><li>ETFs or mutual funds give instant diversification.</li><li>Maybe use a core holding and add individual stocks around it.</li></ul>
+</section>
+
+<section class="ch" data-part="Part I · Investing Foundations" data-title="Funds, ETFs and How Often to Trade" data-src="Udemy · Section 4: Mutual Funds and ETFs">
+<h3>Understanding mutual funds (23)</h3>
+<ul><li><strong>Pool of investors:</strong> you share the risk and reward with others.</li><li><strong>Diversified holdings</strong>, sometimes across asset classes.</li><li><strong>Professional management:</strong> active or index.</li><li><strong>Liquidity:</strong> easy to buy and sell.</li></ul>
+<p>In short, a team invests in a variety of stocks (sectors, industries, sizes), and you invest in the fund.</p>
+<h3>Active vs. index funds (24)</h3>
+<p><strong>Index funds</strong> try to match the market rather than beat it. Examples: S&amp;P 500, Vanguard and Russell 2000 index funds.</p>
+<div class="two">
+<div><h4>Advantages</h4><ul><li>Lower cost: less turnover, cheaper transactions</li><li>Potential for more diversification</li></ul></div>
+<div><h4>Disadvantages</h4><ul><li>No fund manager with a vested interest</li><li>The whole index can fall</li><li>Can be heavily weighted in a few positions (like the S&amp;P 500)</li></ul></div>
+</div>
+<ul><li>Historically, index funds do better than active funds, though a select few active funds outperform.</li><li>ETFs are a hybrid of both.</li></ul>
+<h3>Using the style box to select funds (25)</h3>
+<p>Morningstar's Style Box shows where a fund invests. Value funds may pay dividends; growth funds chase growth; <strong>blend</strong> means the fund holds both (the S&amp;P 500, for example).</p>
+<h3>Understanding mutual fund expenses (26)</h3>
+<table><thead><tr><th>Cost</th><th>What it is</th><th class="n">Typical</th></tr></thead><tbody>
+<tr><td>Sales charge (load)</td><td>Front-end or back-end fee</td><td class="n">3%</td></tr>
+<tr><td>Expense ratio</td><td>Annual operating expenses</td><td class="n">~1%</td></tr>
+<tr><td>12b-1 fee</td><td>Marketing, inside the expense ratio</td><td class="n">0.25%</td></tr>
+<tr><td>Misc. charges</td><td>Custodial and hidden fees</td><td class="n">~$10</td></tr>
+<tr><td>Redemption fee</td><td>Charged if you sell before a set time; discourages market timers</td><td class="n">1%</td></tr>
+</tbody></table>
+<p><strong>Google Finance</strong> is a free website for looking up stock information on different companies.</p>
+<h3>ETFs: exchange traded funds (28)</h3>
+<ul><li>Like index mutual funds, but with some individual-stock features: a hybrid.</li><li>Holds a basket of assets (stocks, bonds…) and usually tracks an index.</li><li>Low expense ratio.</li><li>Trades on the market like a stock, with prices changing during the day and the same liquidity.</li><li>You pay a broker commission like a stock, and you can buy just one share.</li></ul>
+<h3>Two investing extremes (29)</h3>
+<div class="two">
+<div><h4>Buy and hold</h4><ul><li><span class="blue">+</span> Easier to manage</li><li><span class="blue">+</span> Fewer transaction fees, better tax efficiency</li><li><span class="blue">+</span> Timing the market is hard; this takes less skill</li><li><span class="red">−</span> Missed opportunities</li><li><span class="red">−</span> Reluctance to sell poor performers</li></ul></div>
+<div><h4>Active trading</h4><ul><li><span class="blue">+</span> Take advantage of new opportunities</li><li><span class="blue">+</span> Sell the losers</li><li><span class="blue">+</span> Re-allocate faster in volatile markets</li><li><span class="red">−</span> More time devoted</li><li><span class="red">−</span> More fees and taxes; usually underperforms long-term</li></ul></div>
+</div>
+<p class="note">Investing rewards patience with compounding.</p>
+</section>
+
+<section class="ch" data-part="Part I · Investing Foundations" data-title="The Investor's Mindset" data-src="GOA Investing I · vocabulary and behavioral finance">
+<h3>Vocabulary</h3>
+<ul>
+<li><strong>Behavioral economics:</strong> how people and firms make decisions, based on utility or profit maximization.</li>
+<li><strong>Behavioral finance:</strong> a part of behavioral economics; the idea that psychological influences and biases affect investors' financial decisions.</li>
+<li><strong>Biased judgements:</strong> over-relying on quick, simple judgements ("heuristics") that stop deeper decision-making.</li>
+<li><strong>Herd mentality:</strong> following what everyone around you is doing.</li>
+<li><strong>Loss aversion:</strong> losses feel worse than equal gains feel good. People hate losing. It can also be used to motivate employees.</li>
+</ul>
+<h3>Behavioral finance, from Burton Malkiel</h3>
+<p>Investors are often their own worst enemies: overconfidence, herd behavior, overtrading, loss aversion, IPOs, hot tips and schemes. Overall, emotional trading. In investing, winning comes from avoiding unforced errors, not from complex market plays.</p>
+<h4>Herd behavior</h4>
+<ul><li>Driven by social circles, FOMO and the media.</li><li>Leads to buying near market tops and selling near bottoms.</li><li>Makes investors underperform simple index funds because of timing and selection penalties.</li></ul>
+<h4>Overtrading</h4>
+<ul><li>Driven by overconfidence.</li><li>High activity means lower net returns, from transaction costs and short-term capital gains taxes.</li><li>Buy-and-hold indexing beats frequent trading over long horizons.</li></ul>
+<h4>Loss aversion</h4>
+<ul><li>Investors irrationally hold losers to avoid accepting a loss on paper.</li><li>The correct tax strategy: sell losers to offset gains and taxes; hold winners long-term.</li></ul>
+<h4>IPOs (initial public offerings)</h4>
+<ul><li>Typically underperform the market over the five years after listing.</li><li>Retail investors usually only get allocations in the underperforming IPOs ("dogs").</li></ul>
+<h4>Hot tips and schemes</h4>
+<ul><li>Unstudied advice and market tips consistently give poor results.</li><li>Market timing has been shown again and again not to work.</li><li>Steady returns promised with no volatility are a key warning sign of fraud.</li></ul>
+</section>
+
+<section class="ch" data-part="Part I · Investing Foundations" data-title="Investing Strategies" data-src="Udemy · Section 5: Investing and Trading Strategies">
+<h3>Growth stock investing (30)</h3>
+<ul><li>Priced high relative to the market; momentum drives the price up. May not be profitable yet.</li><li><strong>Great for:</strong> long-term investors, patient people betting on the future, people who can handle the volatility roller-coaster. Protect the downside (down 20%? get out).</li><li><strong>Look for:</strong> fast-rising sales and earnings compared to peers, and low debt (lower is better; it doesn't have to be zero).</li></ul>
+<h4>Tips for picking growth stocks</h4>
+<ul><li>A growing industry</li><li>Megatrends: what is happening in the world?</li><li>A strong brand, a barrier to entry, the best competitor</li><li>Insiders: what are managers planning?</li><li>Debt lower than last year, and ROE of 10%+</li></ul>
+<p>Examples: Amazon, Facebook, Apple, Biogen, Uber, Starbucks, and most tech companies.</p>
+<h3>Income / dividend stock investing (31)</h3>
+<ul><li>Some price growth, but slower than growth stocks; the income and dividends grow.</li><li><strong>Great for:</strong> retirees, low interest-rate environments, investors who don't like volatility. Usually large cap.</li><li><strong>Look for:</strong> consistent payouts, company stability, sector stability, and the same fundamentals and ratios.</li></ul>
+<h4>Key in on</h4>
+<ul><li><strong>Dividend yield:</strong> the % you are paid</li><li><strong>Dividend growth rate</strong> and consistency</li><li><strong>Payout ratio:</strong> share of earnings paid as dividends. 50–70% is good; 80% is concerning; lower is better.</li></ul>
+<p>Examples: Johnson &amp; Johnson, Procter &amp; Gamble, General Mills, Wells Fargo, Xcel Energy, Exxon Mobil.</p>
+<p><strong>Johnson &amp; Johnson:</strong> 53 years of growing dividends and over 100 years of paying them (founded 1886). Payout ratio usually around 50%. Beware: J&amp;J gets sued a lot.</p>
+<h3>Value investing (32)</h3>
+<ul><li>Hidden gems: stocks the market has undervalued, "on sale".</li><li>A recent sell-off on bad news, but future cash-flow growth and good long-term fundamentals.</li><li><strong>Key ratios:</strong> lower price-to-book, lower P/E, high dividend yield, low debt.</li><li>Everyone is panic-selling and you think otherwise. It's very subjective and extremely hard: investor A thinks the stock is undervalued, investor B thinks it keeps falling.</li><li>Invest this way if you like buying low and selling high, can handle risk, and let time work for you.</li></ul>
+<h3>Value stock example: Wells Fargo (33)</h3>
+<p>The course teacher bought WFC in January 2009, during the Great Recession:</p>
+<ul><li>The banking sector was crushed by bad derivatives and sub-prime home loans.</li><li>WFC was a high-quality retail bank that made good home loans, and great at upselling.</li><li>It had just bought Wachovia (3,000 locations) cheaply, on favorable terms, while Wachovia was failing.</li><li>Bought at $32.50, it dropped to $27.50, then traded around $46.50, plus a 3.21% dividend.</li></ul>
+<h3>GARP: growth at a reasonable price (34)</h3>
+<div class="fig" data-fig="garp" data-cap="GARP sits between pure growth and pure value."></div>
+<ul><li>Somewhat undervalued stocks with sustainable growth potential.</li><li><strong>Qualitative:</strong> business strategy, news, company plans.</li><li><strong>Quantitative:</strong> earnings growth (past and projected) more subdued, around 15–20%. P/E between value and growth, around 15–25. <strong>PEG under 1, ideally near 0.5</strong>, the favorite GARP measure.</li></ul>
+<h3>Technical analysis, charting and momentum (35)</h3>
+<ul><li>Ignores fundamentals; uses past movements (price, volume) to predict the future. Very much a trading tool.</li><li>Assumes the market price already reflects everything known, and that price movements are not random.</li><li>Looks at charts across time frames for trends (how strong? will it continue?) and support and resistance areas.</li></ul>
+<h3>Dogs of the Dow (36)</h3>
+<ul><li>The 10 of the 30 Dow Jones Industrial Average companies with the highest dividend yield.</li><li>Good companies that are out of favor: low price, so a higher yield.</li><li>Each year, rebalance: sell any that are no longer "dogs" and buy the new ones.</li></ul>
+<h3>Dividend aristocrats (37)</h3>
+<ul><li>S&amp;P 500 companies that have raised their dividend 25 years in a row.</li><li>Strong in rising markets, extra strong and safe in falling ones. Past results don't predict the future.</li></ul>
+<h3>Darts (38)</h3>
+<ul><li>Not recommended. Put companies on a dartboard and invest wherever the dart lands.</li><li>Random picks sometimes beat analysis, but it's still dumb. The idea is that the market is random, so your picks might as well be.</li></ul>
+<h3>Developing my own strategy (39)</h3>
+<ul><li>Trade what I know (sector, industry, company).</li><li>Pick my trading style: how often do I want to trade?</li><li>Use the right tools for that: company evaluation, fundamentals, technicals, a watch list, what to buy and when.</li><li>Decide how many stocks to trade, few or many.</li></ul>
+<div class="journal"><span class="tag">Journal · before continuing</span><strong>What do I want to trade?</strong> I'm considering technical analysis on gold, investing in the Dogs of the Dow, and investing in a few dividend aristocrats.</div>
+</section>
+
+<section class="ch" data-part="Part I · Investing Foundations" data-title="Judging a Company" data-src="Udemy · Section 6: Qualitative Company Evaluation">
+<h3>Qualitative and quantitative stock picking (40)</h3>
+<div class="two">
+<div><h4>Quantitative</h4><p>Financial results and numbers.</p><ul><li>P/E ratio</li><li>Last quarter's sales</li><li>Dividend rate</li></ul></div>
+<div><h4>Qualitative</h4><p>Things you can observe but not easily measure.</p><ul><li>Management's strategy</li><li>Products and brands</li><li>Will the dividend be paid, cut or eliminated?</li></ul></div>
+</div>
+<h3>Company strategy and more (41)</h3>
+<ul><li>Is it a sector I'm familiar with?</li><li><strong>Mission statement</strong> (what drives the company): What do we do? Whom do we serve? How?</li><li><strong>Vision statement</strong> (what it wants to become): What are our hopes? What problem are we solving? Whom are we inspiring to change?</li><li><strong>Strategy</strong> is the what; <strong>tactics</strong> are the how.</li></ul>
+<p><em>Example, a retail chain.</em> Strategy: grow market share. Tactics: open 15 more stores; buy the #4 competitor and merge.</p>
+<p class="note">Sometimes companies don't follow what they say or fulfil their promises.</p>
+<h3>SWOT (42)</h3>
+<div class="fig" data-fig="swot" data-cap="Strengths and weaknesses come from inside the company; opportunities and threats come from outside."></div>
+<h3>Porter's five forces (43)</h3>
+<p>Looks at the external forces acting on a company's position in its industry.</p>
+<div class="fig" data-fig="porter" data-cap="Four outside pressures push on the rivalry at the center."></div>
+<h3>The moat (44)</h3>
+<p>A company's moat is its protection from outside forces that could hurt it. Moats include: low cost or differentiation (ideally not stuck in the middle), high switching costs, strong brand, reputation, economies of scale, government protection and network effect.</p>
+<h4>Low cost vs. differentiated (45)</h4>
+<ul><li><strong>Low-cost provider:</strong> price is everything; control costs.</li><li><strong>Differentiated:</strong> more value, higher price (luxury).</li><li><strong>Ideal:</strong> add value while keeping cost relatively low, instead of being stuck in between.</li></ul>
+<h4>High switching costs (46)</h4><p>Is it painful for a customer to switch to a competitor? Switching email accounts is: you've built everything on it.</p>
+<h4>Network effect (47)</h4><p>Expensive for a competitor to copy the network or infrastructure, like distribution centers or an electric grid.</p>
+<h4>Strong brand name (48)</h4><p>Customers feel attached to and trust the brand, so it can charge more and widen profit margins. Example: Apple.</p>
+<h4>Reputation (49)</h4><p>Consistent quality; the product does what you expect.</p>
+<h4>Economies of scale (50)</h4><p>Huge upfront costs just to start scare competitors away; bigger production brings bigger savings.</p>
+<h4>Government protection (51)</h4><p>A full monopoly is illegal in many places, but companies can still get government support and favoritism, depending on how capitalist the government is.</p>
+</section>
+
+<!-- PART II -->
+<section class="ch" data-part="Part II · Accounting &amp; Fundamental Analysis" data-title="Reading Financial Statements" data-src="Udemy · Section 7: Fundamental Analysis, plus GOA Investing I">
+<h3>Qualitative and quantitative analysis (52)</h3>
+<div class="two">
+<div><h4>Quantitative</h4><ul><li>Hard, cold numbers: results and ratios</li><li>Sources: balance sheet, income statement, cash flow statement</li></ul></div>
+<div><h4>Qualitative</h4><ul><li>Logic, gut, knowledge; industry and world trends</li><li>Sources: news, management statements, analysts</li></ul></div>
+</div>
+<p class="note">Key: do YOU understand the company and the industry?</p>
+<h3>Key financial ratios (53)</h3>
+<ul><li>Ratios come from the balance sheet, income statement and cash flow statement.</li><li>Compare ratios within an industry. Some matter more in some industries (inventory turnover for retailers) and for some stock types (dividend yield for income stocks).</li><li>There are hundreds. Focus on the key ones, or you get paralysis by analysis.</li></ul>
+<h3>Ratio categories (55)</h3>
+<table><tbody>
+<tr><td><strong>Valuation</strong></td><td>Price: is the stock fairly priced?</td></tr>
+<tr><td><strong>Profitability</strong></td><td>How profitable is the company?</td></tr>
+<tr><td><strong>Liquidity</strong></td><td>Can it pay its bills?</td></tr>
+<tr><td><strong>Debt (solvency)</strong></td><td>Is the company solid?</td></tr>
+<tr><td><strong>Efficiency</strong></td><td>How well does it operate?</td></tr>
+</tbody></table>
+<h3>Valuation ratios: the one question (56)</h3>
+<p>Every valuation ratio asks: <strong>is the price I'm paying a good price?</strong> Fair? A bargain? Overpriced? A higher price doesn't mean it's a good stock to buy today. Some ratios don't work for some companies; P/E is useless for a company with no earnings.</p>
+<h3>Understanding equity</h3>
+<p>A company's debts are its <strong>liabilities</strong>. <strong>Owner's equity</strong> is what's left for the owners after debt, and it's the pool stock is bought from.</p>
+<div class="fig" data-fig="equity" data-cap="Company X: $100m of assets is funded by $80m of liabilities and $20m of owner's equity."></div>
+<div class="formula"><span class="eq">Assets = Liabilities + Equity</span><br>A − L = E &nbsp;·&nbsp; what we own − what we owe = owner's share<br><small>(the accounting equation)</small></div>
+<h3>The balance sheet</h3>
+<p>One of the three statements a company must publish (with the income statement and cash flow statement). It's a snapshot at one point in time of what the company owns, owes, and is worth. To find it: SEC filings → 10-Q or 10-K → Financials → Balance sheet. Always check the unit, usually thousands.</p>
+<table><thead><tr><th>Line</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Marketable securities</td><td>Liquid, cash-like investments</td></tr>
+<tr><td>Receivables</td><td>Money others owe the company</td></tr>
+<tr><td>Inventories</td><td>Value of physical product</td></tr>
+<tr><td>PP&amp;E, net</td><td>Factories, buildings, equipment</td></tr>
+<tr><td>Investments &amp; advances</td><td>Longer-term holdings, like patents</td></tr>
+<tr><th colspan="2">= Total assets</th></tr>
+<tr><td>Short-term debt</td><td>Debt due within the year</td></tr>
+<tr><td>Accounts payable &amp; accrued</td><td>Money the company owes suppliers and others</td></tr>
+<tr><td>Deferred revenue</td><td>Money received for goods or services not yet delivered</td></tr>
+<tr><td>Non-current liabilities</td><td>Anything owed more than a year out</td></tr>
+<tr><th colspan="2">= Total liabilities</th></tr>
+<tr><td>Shareholders' equity</td><td>Stock bought by investors, plus retained earnings</td></tr>
+</tbody></table>
+<ul><li><strong>Shares outstanding:</strong> total shares currently held by all shareholders.</li></ul>
+<div class="formula"><span class="eq">Market cap</span> = shares outstanding × price per share<br><span class="eq">D/E</span> = <span class="frac"><span>Total liabilities</span><span>Total shareholders' equity</span></span></div>
+<p>D/E = 1 is a 50/50 split. Above 1 means more debt than equity; below 1, less.</p>
+<h3>The income statement</h3>
+<p>How much the company makes (revenue) and spends (expenses) over a period. Published quarterly and annually. Compare to previous periods to see progress.</p>
+<div class="fig added" data-fig="waterfall" data-cap="How revenue turns into net income, with example numbers."></div>
+<div class="formula"><span class="eq">EPS</span> = <span class="frac"><span>Net income</span><span># of shares</span></span> &nbsp;&nbsp; <span class="eq">Dividend yield</span> = <span class="frac"><span>Annual dividend per share</span><span>Price per share</span></span></div>
+<ul><li><strong>EBITDA:</strong> earnings before interest, taxes, depreciation and amortization. A measure of profitability; higher is better.</li><li><strong>Net income:</strong> total profit after all expenses.</li></ul>
+<h3>Company risk</h3>
+<p>Any internal or external factor that threatens a company's ability to reach its goals.</p>
+<ul><li><strong>Operational risk:</strong> loss from failed internal processes, human error, system breakdowns or outside events.</li><li><strong>Regulatory risk:</strong> new laws or policies that raise costs or change how a business operates.</li><li><strong>Reputational risk:</strong> damage to the brand from bad publicity, unethical behavior or failures.</li></ul>
+</section>
+
+<section class="ch" data-part="Part II · Accounting &amp; Fundamental Analysis" data-title="Valuation Ratios" data-src="Udemy · Section 7, lessons 57–65">
+<h3>Price to earnings, P/E (57)</h3>
+<div class="formula"><span class="eq">P/E</span> = <span class="frac"><span>Price per share</span><span>Earnings per share</span></span></div>
+<ul><li>Needs: the income statement and the latest price. It's the price you pay for $1 of earnings.</li><li>Rule of thumb: a "low" P/E signals value, but "low" depends on the industry. A high P/E usually means overvalued.</li></ul>
+<h3>Price to earnings growth, PEG (58)</h3>
+<div class="formula"><span class="eq">PEG</span> = <span class="frac"><span>P/E</span><span>Projected annual EPS growth</span></span></div>
+<ul><li>P/E, adjusted for future earnings growth. It shows when a stock is undervalued.</li><li>Under 1.0 is considered good value: earnings may be weak now but are expected to grow. Smaller is better.</li></ul>
+<h3>Price to sales, P/S (59)</h3>
+<div class="formula"><span class="eq">P/S</span> = <span class="frac"><span>Stock price</span><span>Sales per share</span></span></div>
+<ul><li>Works for any company, and especially for those without recent profits: companies in a temporary downturn, or new ones not profitable yet.</li><li><span class="blue">+</span> Harder to massage than earnings, and revenue is more stable.</li><li><span class="red">−</span> Ignores profitability.</li><li>Good: 1.0–2.0. Under 1.0 is excellent. Tech companies often sit well above 2.0.</li></ul>
+<h3>Price to book, P/B (60)</h3>
+<ul><li>Book value is what the company would be worth if it sold all its assets and paid back all its liabilities: what it's actually worth.</li><li>Used by value investors, and still works during periods of negative earnings, since book value usually stays positive.</li><li><span class="blue">+</span> Stable; hard to change a company's value.</li><li><span class="red">−</span> Different accounting choices make comparison hard, as does comparing asset-light firms (tech, services) with asset-heavy ones (retail, autos).</li><li>Good: 1.0–3.0. Under 1.0 is excellent, rare but great.</li></ul>
+<h3>EV / revenue (61)</h3>
+<div class="formula"><span class="eq">EV/Revenue</span> = <span class="frac"><span>Enterprise value</span><span>Revenue</span></span><br><span class="eq">EV</span> = market cap + debt − cash and cash equivalents</div>
+<ul><li>EV answers: what is the whole company worth?</li><li>Used for early-stage and high-growth companies with no profits yet, as an alternative to P/E, PEG and EV/EBITDA.</li><li><span class="blue">+</span> Not thrown off by accounting differences (P/E can swing with accounting policy). Works for unprofitable startups. Revenue is easy to find.</li><li><span class="red">−</span> Ignores the cost structure (fixed and variable costs), profitability and cash flow. Hard to compare across industries and between early and mature companies.</li><li>Good: 1.0–3.0. Lower means more undervalued.</li></ul>
+<h3>EV / EBITDA, the enterprise multiple (62)</h3>
+<div class="formula"><span class="eq">Enterprise multiple</span> = <span class="frac"><span>EV</span><span>EBITDA</span></span></div>
+<ul><li>Values a company the way a buyer would; an alternative or supplement to P/E.</li><li>Gives a truer earnings number, less shaped by accounting.</li><li>Good: under 10.0. You want a low <em>positive</em> number. Negative means no earnings. What counts as good depends on the industry.</li></ul>
+<h3>Case study: two stocks compared (63)</h3>
+<p>Hormel Foods (HRL), a food company, against Beyond Meat (BYND), a vegan-meat company. Where to look: Yahoo Finance, Investing.com or any broker → ticker → Statistics → Valuation measures. Each column is a 3-month period going back in time.</p>
+<table><thead><tr><th>Measure (current)</th><th class="n">HRL</th><th class="n">BYND</th></tr></thead><tbody>
+<tr><td>Market cap</td><td class="n">25.65 B</td><td class="n">988.12 M</td></tr>
+<tr><td>Enterprise value</td><td class="n">28.08 B</td><td class="n">1.69 B</td></tr>
+<tr><td>Trailing P/E</td><td class="n">25.09</td><td class="n">600.19</td></tr>
+<tr><td>Forward P/E</td><td class="n">23.04</td><td class="n">666.67</td></tr>
+<tr><td>PEG (5-yr expected)</td><td class="n">3.06</td><td class="n">5.75</td></tr>
+<tr><td>P/S (ttm)</td><td class="n">2.04</td><td class="n">2.12</td></tr>
+<tr><td>P/B (mrq)</td><td class="n">3.98</td><td class="n">37.12</td></tr>
+<tr><td>EV/Revenue</td><td class="n">2.22</td><td class="n">3.66</td></tr>
+<tr><td>EV/EBITDA</td><td class="n">17.65</td><td class="n red">−5.71</td></tr>
+</tbody></table>
+<ul><li>BYND's enterprise value was 6.79B nine months earlier, a sign of negative profits.</li><li>BYND's P/E is huge: it only just became profitable.</li><li>Both PEGs are above 1.0: slow growth.</li><li>Sales are the fairer measure for an emerging company.</li><li>HRL's P/B is over the 1.0–3.0 range: fairly valued, not undervalued.</li><li>BYND's P/B is very high, likely from debt and negative earnings, though still positive.</li><li>BYND's negative EV/EBITDA shows negative earnings and the chance of further decline.</li></ul>
+<p class="note">On these ratios alone HRL &gt; BYND, but also look at each company's growth strategy and the qualitative side.</p>
+<h3>Price to cash flow, P/CF (64)</h3>
+<ul><li>How much cash a company generates relative to its market value. Cash flow is cash coming in from sales and going out to expenses.</li><li>A good alternative to P/E: cash flow is harder to manipulate than earnings, and it leaves out non-cash items like depreciation and amortization.</li><li>Use <strong>operating cash flow (OCF)</strong>, the money that runs the company, which is different from free cash flow. You might have to calculate it yourself.</li></ul>
+<div class="formula"><span class="eq">P/CF</span> = <span class="frac"><span>Market cap</span><span>OCF</span></span> = <span class="frac"><span>Share price</span><span>OCF per share</span></span></div>
+<p><strong>Example:</strong> a $10 share price, 100 million shares, and $200m of OCF in a year. OCF per share = $200m ÷ 100m = $2. P/CF = $10 ÷ $2 = <strong>5×</strong>. Investors pay $5 for every $1 of cash flow; the market value covers OCF five times.</p>
+<p><strong>Where to find the numbers:</strong> Statistics → Cash flow statement → operating cash flow (ttm) and levered free cash flow (ttm). Statistics → Share statistics → shares outstanding.</p>
+<h3>Price to free cash flow, P/FCF</h3>
+<ul><li>Stricter than P/CF: free cash flow subtracts capital expenditures (CapEx) from OCF, so it counts the reinvestment needed to keep the business running.</li><li>Measures what you actually pay for each $1 of cash that can be handed out without harming future operations.</li><li><span class="blue">+</span> Harder to manipulate than earnings; useful for companies with positive cash flow that aren't profitable yet.</li><li><span class="red">−</span> More work: you may have to look up and calculate it manually.</li></ul>
+<p>Good P/CF: about 10 or less. Good P/FCF: about 15 or less. Lower is better for both.</p>
+<h3>Valuation wrap-up (65)</h3>
+<ul><li>What is the ratio trying to tell you?</li><li>Is the price you're paying a good price?</li><li>Never use just one ratio. Combine quantitative and qualitative analysis.</li></ul>
+<div class="fig added" data-fig="cheatsheet" data-cap="Every valuation ratio from this chapter on one card: the 'good' ranges from my notes."></div>
+</section>
+
+<section class="ch" data-part="Part II · Accounting &amp; Fundamental Analysis" data-title="Dividends, Profits, Debt and Efficiency" data-src="Udemy · Section 7, lessons 66–75">
+<h3>Dividend yield (66)</h3>
+<div class="formula"><span class="eq">Dividend yield</span> = <span class="frac"><span>Dividend per share</span><span>Price per share</span></span> &nbsp;(as a %)</div>
+<ul><li>Needs the income statement and a recent price. If a company pays a dividend, it's listed just above the bottom line.</li><li>Used to compare dividend stocks. Some people want a steady dividend even if the yield is low; others want the highest yield.</li><li>A very high yield can mean the company is struggling and needs investors. Dividends aren't guaranteed.</li></ul>
+<h3>Dividend payout ratio (67)</h3>
+<div class="formula"><span class="eq">Payout ratio</span> = <span class="frac"><span>Dividends</span><span>Net income</span></span></div>
+<ul><li>Shows whether a company can keep paying dividends consistently.</li><li>Some companies keep a steady payout ratio; others keep a steady dollar amount, so the ratio moves.</li><li>Each company sets its own dividend policy. Income investors should watch for changes in it.</li></ul>
+<div class="fig" data-fig="payout" data-cap="Lower is better. Compare within the industry: utilities run higher, and REITs are required by law to pay out more."></div>
+<h3>Return on assets, ROA (68)</h3>
+<div class="formula"><span class="eq">ROA</span> = <span class="frac"><span>Net income</span><span>Average total assets</span></span></div>
+<ul><li>Companies buy assets (factories, equipment) to do business. ROA shows how well they use them to make money.</li><li>Example: $10,000 net income on $100,000 of assets = 10% ROA, so each $1 of assets earns $0.10 a year. Higher is better.</li><li>Lets you compare large and small companies, for a quarter or a year.</li></ul>
+<h3>Return on equity, ROE (69)</h3>
+<div class="formula"><span class="eq">ROE</span> = <span class="frac"><span>Net income</span><span>Average shareholders' equity</span></span></div>
+<ul><li>How well a company rewards shareholders for their investment.</li><li>Example: $10,000 net income on $200,000 of equity = 5% ROE, so $0.05 profit per $1 of equity each year. Higher is better.</li></ul>
+<h3>Profit margin (70)</h3>
+<div class="formula"><span class="eq">Profit margin</span> = <span class="frac"><span>Net income</span><span>Sales</span></span></div>
+<ul><li>How much of total sales reaches the bottom line: the gap between what it costs to make and what it sells for.</li><li>Higher (and rising) margins are better for shareholders.</li><li>Some companies earn little per sale but sell huge quantities, so a low margin isn't always bad.</li><li>Always compare to the industry: a "high" number can still be low for its industry.</li></ul>
+<h3>Liquidity: current and quick ratios (71)</h3>
+<p><strong>The big question:</strong> can the company cover its short-term debts (due right away or within a year)? These are margin-of-safety tools.</p>
+<div class="two">
+<div><h4>If it can't, it may…</h4><ul><li>Cut expenses: lay people off, spend less on training, marketing, R&amp;D</li><li>Sell assets: plants, divisions, land</li><li>Take on longer-term debt</li><li>Cut or eliminate the dividend</li></ul></div>
+<div><h4>Possible results</h4><ul><li>The stock price falls</li><li>The company never recovers (bankruptcy)</li></ul></div>
+</div>
+<div class="formula"><span class="eq">Current ratio</span> = <span class="frac"><span>Current assets</span><span>Current liabilities</span></span><br><span class="eq">Quick ratio</span> = <span class="frac"><span>Cash &amp; equivalents + Marketable securities + Accounts receivable</span><span>Current liabilities</span></span></div>
+<ul><li><strong>Current assets:</strong> cash, receivables, inventory and anything that turns into cash within a year. <strong>Current liabilities:</strong> payables, wages, taxes and the current part of long-term debt.</li><li>Higher is better; ideally above 1.0, so debts are covered 1-to-1. Each sector has its own standards, so compare within it.</li><li>The quick ("acid-test") ratio is more conservative and always lower than the current ratio: it only counts assets that turn into cash easily.</li><li>Tool: <strong>Finviz.com</strong> → Screener → Financial → Curr R, Quick R.</li></ul>
+<h3>Debt to equity (72)</h3>
+<div class="formula"><span class="eq">D/E</span> = <span class="frac"><span>Total liabilities</span><span>Total shareholders' equity</span></span></div>
+<ul><li>Both numbers are on the balance sheet. It compares borrowed money to money put in by shareholders.</li><li>As D/E rises, the company gets riskier: if it can't meet its debts, it's forced into bankruptcy. Compare to the wider market it's in.</li></ul>
+<h3>Interest coverage (73)</h3>
+<div class="formula"><span class="eq">Interest coverage</span> = <span class="frac"><span>EBIT</span><span>Interest expense</span></span></div>
+<ul><li>EBIT is earnings before interest and taxes (operating income). Both numbers are on the income statement.</li><li>Also called times interest earned (TIE): how easily the company meets its interest payments. If it can't, it's forced into bankruptcy.</li><li>Anything under 1.0 is usually a sign of trouble.</li></ul>
+<h3>Asset turnover (74)</h3>
+<div class="formula"><span class="eq">Asset turnover</span> = <span class="frac"><span>Sales</span><span>Average total assets</span></span></div>
+<ul><li>Like ROA: how well a company uses its assets to make products to sell.</li><li>Example: $100,000 of sales on $50,000 of assets = 2×, so each $1 of assets generates $2 of sales a year.</li></ul>
+<h3>Inventory turnover (75)</h3>
+<div class="formula"><span class="eq">Inventory turnover</span> = <span class="frac"><span>Cost of goods sold</span><span>Average inventory</span></span></div>
+<ul><li>A company holding inventory should sell it fast, not stockpile it. This shows how fast it cycles through stock and refills its shelves.</li><li>Higher is better. Best for companies with big inventories (grocers, retailers). Compare to the industry.</li></ul>
+</section>
+
+<!-- PART III -->
+<section class="ch" data-part="Part III · Technical Analysis" data-title="Reading Candlesticks" data-src="YouTube candlestick lessons and fxalexg's price action guide">
+<h3>How to read a candlestick</h3>
+<div class="fig" data-fig="candle_anatomy" data-cap="Green (bullish): price closed higher than it opened. Orange-red (bearish): price closed lower."></div>
+<ul><li>A bigger body means a bigger momentum gain: price traveled further.</li><li>A smaller body means momentum loss: price traveled less.</li></ul>
+<h3>The doji</h3>
+<div class="fig" data-fig="doji" data-cap="A doji closes at about its opening price."></div>
+<p>A doji shows indecision from both buyers and sellers.</p>
+<h3>Japanese candlesticks</h3>
+<p>Candles contain a lot of information. The market is made of candlesticks, but some are strong and others weak.</p>
+<div class="fig" data-fig="strong_candles" data-cap="Three kinds of strong candle."></div>
+<ul><li><strong>Engulfing:</strong> eats up the previous candle, confirming price action.</li><li><strong>Marubozu:</strong> opened at the low and closed at the high (or the reverse), with no rejection.</li><li><strong>Long tails:</strong> price is rejecting a level.</li></ul>
+<h3>The wicks</h3>
+<ul><li>Wicks confirm that price is now <strong>rejecting</strong> a zone.</li><li>They usually show up at strong support or resistance.</li><li>The longer the wick, the stronger the rejection. Look for several wicks.</li></ul>
+<h3>What is "big"?</h3>
+<div class="fig" data-fig="big_engulf" data-cap="A big engulfing candle swallows the last three or four candles completely: strong confirmation."></div>
+</section>
+
+<section class="ch" data-part="Part III · Technical Analysis" data-title="Trends and Momentum" data-src="YouTube lessons on trend structure and momentum">
+<h3>Uptrends and downtrends</h3>
+<div class="fig" data-fig="trends" data-cap="An uptrend makes higher highs (HH) and higher lows (HL). A downtrend makes lower highs (LH) and lower lows (LL)."></div>
+<ul><li>Candles that are all bullish or all bearish show momentum. A mix shows price slowing or changing.</li><li>In a downtrend sellers are in control with bearish momentum: take short entries and trade with the herd.</li></ul>
+<h3>How to spot a trend change: up to down</h3>
+<div class="fig" data-fig="change_down" data-cap="Three ways an uptrend turns. Type 1: a lower low forms first. Type 2: a lower low, then a lower high right after. Type 3: a lower high forms first."></div>
+<h3>How to spot a trend change: down to up</h3>
+<div class="fig" data-fig="change_up" data-cap="The mirror image. Type 1: a higher high forms first. Type 2: a higher high, then a higher low. Type 3: a higher low first, confirmed by a higher high."></div>
+<h3>Sideways (ranging) market</h3>
+<div class="fig" data-fig="ranging" data-cap="Price bounces between a floor and a ceiling. Confident trades can be taken in both directions."></div>
+<h3>Momentum gain</h3>
+<div class="fig" data-fig="momentum_gain" data-cap="Type 1: tight price movement, with buyers (or sellers) in control. Type 2: candles growing in size. Trade with the momentum."></div>
+<h3>Momentum loss</h3>
+<div class="fig" data-fig="momentum_loss" data-cap="Type 1: wide swings after tight movement. Type 2: candles shrinking. Type 3: a candle color change, when price fails to make another candle in the trend's direction."></div>
+</section>
+
+<section class="ch" data-part="Part III · Technical Analysis" data-title="Candlestick Patterns" data-src="Candlestick pattern guide (YouTube) and fxalexg">
+<p>Each pattern below is drawn bullish on the left and bearish on the right. <span class="red">SL</span> marks where the stop loss goes.</p>
+<h3>Engulfing pattern</h3>
+<div class="fig" data-fig="p_engulf"></div>
+<ul><li>The first candle is smaller than the second, and the second's body fully covers the first.</li><li>Signals a possible change in momentum. The bigger the second candle, the higher the chance of a trend change.</li></ul>
+<h3>Pin bar</h3>
+<div class="fig" data-fig="p_pin"></div>
+<ul><li>Sellers tried to dominate, but buyers won (or the reverse).</li><li>Wait for another candle of the same color to confirm. Then place the SL at the end of the pin and enter at the second candle's close.</li></ul>
+<h3>3-bar continuation</h3>
+<div class="fig" data-fig="p_cont"></div>
+<ul><li>Candle 1 is bigger than average; candle 2 is smaller and the opposite color; candle 3 is large and closes beyond candle 2.</li><li>Signals the current trend continuing.</li></ul>
+<h3>3-bar reversal</h3>
+<div class="fig" data-fig="p_rev"></div>
+<ul><li>Candle 1 has a nearly full body; candle 2 is smaller and the same color; candle 3 is large with a full body of the opposite color.</li><li>If candle 3's body is equal to or bigger than candle 1's, the pattern is more likely to work.</li></ul>
+<h3>Breakout candle</h3>
+<div class="fig" data-fig="p_break"></div>
+<ul><li>A valid breakout needs at least three small consolidation candles. More consolidation, higher chance of a breakout.</li></ul>
+<h3>Shrinking candles</h3>
+<div class="fig" data-fig="p_shrink"></div>
+<ul><li>Three candles with a weakening trend, then a large candle confirming the reversal. The fourth candle's size shows how strong the new momentum is.</li></ul>
+<h3>Stars</h3>
+<div class="fig" data-fig="stars" data-cap="Evening star at the top of a move; morning star at a support level."></div>
+<ul><li>A morning star can also be a bullish engulfing.</li><li>If it takes two candles to eat the previous one, it's not an engulfing. If the next candle only eats one previous candle, it's not a strong engulfing either.</li><li>Patterns are most accurate at a strong zone. Anywhere else, price could just continue.</li><li>Don't look at every single candle; look at high-probability setups at strong areas of interest.</li></ul>
+<p class="note">Higher timeframes make candlestick analysis more effective.</p>
+</section>
+
+<section class="ch" data-part="Part III · Technical Analysis" data-title="Charts, Patterns and Trends" data-src="Udemy · Section 8: Technical Analysis (Charting)">
+<h3>Technical vs. fundamental (77)</h3>
+<p>There are two primary ways to pick stocks. <strong>Fundamentals:</strong> understand the business model, differentiation, features and benefits, first-mover advantage, barriers to entry, long-term commitment; ratios (P/E, dividend yield); measure current and past performance and try to predict the future. Ratios are not technical analysis.</p>
+<h3>What is technical analysis? (78)</h3>
+<ul><li>Also called charting. Works on stocks, crypto and forex.</li><li>Looks for repeatable patterns; fundamentals don't matter (as much).</li><li>Uses herd mentality: figure out where the crowd goes next. Momentum investing.</li><li><strong>Breakout:</strong> a sudden change in momentum where price moves fast.</li></ul>
+<div class="fig" data-fig="sample_chart" data-cap="A one-month chart. Start and end points land at about the same price, with a chart high and a chart low in between."></div>
+<h3>Core concepts (79)</h3>
+<ul><li>Repeatable behaviors repeat under repeatable circumstances. It's not guesswork, it's predictability and strategy.</li><li><strong>The trend is your friend.</strong> Identify the trend after a breakout and get in and out with good timing.</li><li>It's not 100% accurate. Think of it like a weather forecast: no technique works all the time or on every stock, and unpredictable events happen.</li></ul>
+<h3>Unpredictable events: Brexit (80)</h3>
+<p><em>"This is Brexit: London &amp; European stocks get crushed" — June 24, 2016.</em></p>
+<ul><li>London's FTSE 100 plunged nearly 9% early, then recovered as the panic calmed, closing <span class="red">down 3.2%</span>.</li><li>The British pound fell to its lowest in 30 years. Banks lost the most.</li><li>Germany's DAX fell 7%; France's CAC fell 8%.</li></ul>
+<h3>Line charts (82)</h3>
+<p>The most common, effective and easy technique. A line chart shows the closing price over a set period, often with volume underneath.</p>
+<div class="fig" data-fig="line_chart" data-cap="A 30-day line chart with a trend line drawn peak to peak. Volume bars (the height is how many trades happened) jump when price gets volatile."></div>
+<h3>Candlestick charts (83)</h3>
+<ul><li>Very common and easy to use. Each candle is an interval: an hour, a day, a week.</li></ul>
+<div class="fig" data-fig="what_notice" data-cap="What do you notice? A 3-bar continuation, bearish momentum loss (shrinking candles), a 3-bar reversal and an engulfing pattern, all on one daily chart."></div>
+<h3>Trend lines and channels (84)</h3>
+<ul><li>Pick a starting point. In a downtrend, connect the highs. In an uptrend, connect the lows.</li><li>Don't worry if the lines aren't perfect; the market can be sideways or choppy.</li><li>Channels connect both highs and lows.</li></ul>
+<div class="fig" data-fig="channels" data-cap="A narrow channel has a tight trend with no wide swings. A wide channel is a volatile market with frequent swings."></div>
+<h3>Moving averages (85)</h3>
+<ul><li><strong>Simple moving average (SMA):</strong> add the closing prices for a number of periods and divide by the number of periods. A <strong>weighted</strong> moving average gives more weight to recent data.</li><li>Prices above the line show strength; below show weakness. <span class="red">Watch for crossovers</span>, when price switches sides.</li><li>Combine the SMA with trend lines.</li></ul>
+<div class="fig" data-fig="sma" data-cap="Price crosses below the SMA, then back above it."></div>
+<h3>Rectangles: support and resistance (86)</h3>
+<div class="fig" data-fig="rectangle"></div>
+<ul><li>The range is bounded by support (bottom) and resistance (top) until price breaks out. After the breakout it usually, not always, continues the previous trend.</li></ul>
+<h3>Triangles (87)</h3>
+<div class="fig" data-fig="triangles" data-cap="Ascending triangle (continuation) and descending triangle."></div>
+<ul><li>Converging support and resistance: the trading range narrows. The breakout usually goes in the direction of the original trend.</li><li>In a descending triangle: don't buy or sell holdings yet.</li></ul>
+<h3>Flags (88)</h3>
+<div class="fig" data-fig="flag" data-cap="A sharp drop (the pole, on heavy volume), then a small flag before the move continues."></div>
+<ul><li>Look like a flag (pennant) on a pole. Similar to a triangle.</li><li>A sharp rise or fall with lots of volume on the pole. Afterwards the market tends to return to the previous move.</li></ul>
+<h3>Head and shoulders (89)</h3>
+<div class="fig" data-fig="hs_course" data-cap="Left: head and shoulders at a top, with the neckline as support. Right: the inverted version breaking up through the neckline as resistance."></div>
+<ul><li>Look for support and resistance breaks and the trend. When the neckline breaks, the pattern is complete.</li></ul>
+<h3>Cup with handle (90)</h3>
+<div class="fig" data-fig="cup" data-cap="A rounded cup, a small handle, then a breakout. Enter at the cup's peak level, SL under the handle low, TP at the cup depth."></div>
+<ul><li>Combines a price pattern with moving averages and volume: volume is medium on the way in, low in the cup, and higher on the breakout.</li></ul>
+<h3>Final thoughts (91)</h3>
+<ul><li>Another tool in the toolbox, fine to use with fundamentals. Use what you're comfortable with.</li><li>Not foolproof or fully predictable. Over-analysis leads to paralysis.</li></ul>
+<p class="note">"Too much analysis may assign meaning where there is none." — Michael Hahn</p>
+<p>P.S. To keep going with technical analysis, the course recommends <em>Market Trading: The Complete Technical Analysis Course</em> (12.5 hours, highly rated).</p>
+</section>
+
+<section class="ch" data-part="Part III · Technical Analysis" data-title="Measuring Risk" data-src="Udemy · Section 9: Risk and Risk Measures">
+<h3>Introduction to measuring risk (93)</h3>
+<p><strong>Risk is</strong> the chance that you buy a stock and the price goes down, reducing profit.</p>
+<ul><li>Higher risk, higher reward. The question is whether the extra reward is worth the extra risk.</li><li>Always compare and evaluate different stocks with more than a gut feel or a rule of thumb.</li><li>Risk gives a feel for volatility. Tech stocks are riskier than utilities.</li></ul>
+<h3>Pair stock risk with your own view (94)</h3>
+<p>When you measure risk, compare it with how much you're willing to take. Do I want to go for it, or play it safe?</p>
+<div class="fig" data-fig="risk_view" data-cap="Less volatility means less chance of losses: safer, but less reward. Each risk tool measures something a little different."></div>
+<h3>Sharpe ratio (95)</h3>
+<ul><li>Adjusts a portfolio's past or expected performance for the extra risk the investor took.</li><li>It removes the return of a "risk-free" investment, like a T-bill, from the return you actually got. Basically: how much more do I make by taking on more risk?</li></ul>
+<div class="formula"><span class="eq">Sharpe</span> = <span class="frac"><span>R<sub>p</sub> − R<sub>f</sub></span><span>σ<sub>p</sub></span></span><br><small>R<sub>p</sub> = portfolio return · R<sub>f</sub> = risk-free rate · σ<sub>p</sub> = standard deviation of the portfolio's excess return</small></div>
+<ul><li>Above 1.0 is generally good: you're getting excess return for the volatility. Also compare to competitors.</li><li>Below 1.0 means you're taking on more risk per unit of return.</li></ul>
+<h3>Sortino ratio</h3>
+<p>Like the Sharpe ratio, but only counts the standard deviation of <em>downside</em> risk, not all (upside + downside) volatility.</p>
+<div class="formula"><span class="eq">Sortino</span> = <span class="frac"><span>R<sub>p</sub> − r<sub>f</sub></span><span>σ<sub>d</sub></span></span><br><small>σ<sub>d</sub> = standard deviation of the downside</small></div>
+<h3>Treynor ratio</h3>
+<p>Measures how well an investment pays investors for the risk taken, using the portfolio's <strong>beta</strong>, its sensitivity to market moves.</p>
+<div class="formula"><span class="eq">Treynor</span> = <span class="frac"><span>r<sub>p</sub> − r<sub>f</sub></span><span>β<sub>p</sub></span></span></div>
+<p>The Sharpe ratio is still the most popular of the three.</p>
+<div class="journal"><span class="tag">Journal</span>I've decided the approach I want to take: <strong>charting, with a side of passive dividend investing.</strong> So I'm taking a break from the investing course to look into trading strategies, pick the one I want to pursue, and begin trading.</div>
+</section>
+
+<!-- PART IV -->
+<section class="ch" data-part="Part IV · Trading Strategies" data-title="The Countertrade" data-src="fxalexg · countertrade at resistance (EUR/USD examples)">
+<p>A countertrade bets against the current move at a level where it's likely to turn. The examples are on EUR/USD.</p>
+<h3>Step 1 — Identify resistance</h3>
+<p>Find a high point in the market that has hit a <strong>strong resistance on the weekly or the daily</strong>. The strategy only works on those timeframes.</p>
+<div class="fig" data-fig="ct1" data-cap="EUR/USD daily: price returns to a resistance level it was rejected from before."></div>
+<p class="note">Never force a chart to look like it hit a countertrade point. If price is at a high but not at resistance, you can't move to the next step.</p>
+<h3>Step 2 — Look for a slowdown</h3>
+<p>Let the market show its hand first. <strong>Wait for it to slow</strong>: doji candles, then a bearish engulfing.</p>
+<div class="fig" data-fig="ct2" data-cap="EUR/USD daily: dojis at resistance, then a bearish engulfing."></div>
+<ul><li>Don't get scared the market is leaving you behind. It's a countertrend; it won't.</li><li>You want a proper rejection, so enter a little late to make sure.</li></ul>
+<h3>Step 3 — Shift of structure</h3>
+<p>Drop to the <strong>4-hour</strong> chart and find the shift of structure.</p>
+<div class="fig" data-fig="ct3" data-cap="Daily makes a higher high into resistance. On the 4-hour, the higher low breaks and a lower low forms."></div>
+<ul><li>Confirm that the new bearish engulfing candle broke the 4-hour higher low.</li><li>If it didn't break structure, you can't go to step 4.</li></ul>
+<h3>Step 4 — Execute the trade</h3>
+<p>Wait for the lower high and enter on the engulfing.</p>
+<div class="fig" data-fig="ct4" data-cap="4-hour: after the lower low, price retraces into a lower high. Enter on the bearish engulfing, SL above the lower high, TP before the next strong support."></div>
+<p class="note">Get out before it continues to the upside. Take profit before a possible retracement at the next strong support/resistance line.</p>
+</section>
+
+<section class="ch" data-part="Part IV · Trading Strategies" data-title="Head and Shoulders Strategy" data-src="fxalexg · head and shoulders">
+<div class="fig" data-fig="hs_basic" data-cap="Left shoulder, head, right shoulder. A break of the neckline confirms the reversal."></div>
+<ul><li>A full reversal pattern. It usually appears at the high of a market (or, inverted, at the low).</li><li>Once it breaks the neckline, the reversal is confirmed. The same goes for an inverted H&amp;S.</li><li>It usually starts at a high resistance point or a low support point.</li><li>TradingView has a head-and-shoulders drawing tool.</li></ul>
+<h3>How does it work?</h3>
+<p>H&amp;S forms randomly, but should only be traded at a strong support or resistance point.</p>
+<div class="fig" data-fig="hs_inverse" data-cap="Inverted H&amp;S at support: three lows, a break of the neckline, a retest, then the move up."></div>
+<h3>Where to enter</h3>
+<p>There are several entry points, depending on whether you want a high-risk or a conservative trade.</p>
+<ul><li>The neckline has to reverse the trend for it to be a reversal pattern.</li><li>Price has to close above the left shoulder toward the head.</li><li>The shoulders can be more or less equal.</li></ul>
+<h3>High-risk entry</h3>
+<div class="fig" data-fig="hs_highrisk" data-cap="Entering at the potential right shoulder. If it's a fake H&amp;S, price runs up instead."></div>
+<ul><li>You're betting it forms a complete H&amp;S and reaches the neckline.</li><li><span class="red">SL</span> just above the head, or just below it.</li><li><span class="blue">TP</span> should be a big profit margin: catching the right shoulder means a very high reward.</li></ul>
+<h3>Normal-risk entry</h3>
+<div class="fig" data-fig="hs_normal" data-cap="Entering at the retest of the neckline. Make sure the head's size is at least 2× the stop distance before taking the trade."></div>
+<ul><li>Works on all timeframes. Higher timeframes are more reliable.</li></ul>
+</section>
+
+<section class="ch" data-part="Part IV · Trading Strategies" data-title="Break and Retest" data-src="fxalexg · break &amp; retest">
+<p class="note">It's simple, so don't overcomplicate it!</p>
+<div class="fig" data-fig="br_bull" data-cap="Price breaks above the zone, comes back to retest it from above, then continues."></div>
+<ul><li>Break and retest is a <strong>continuation</strong> pattern. The same thing works inverted.</li><li>Works best at strong support/resistance zones and happens on all timeframes.</li><li>Higher timeframes are more respected. Alex's recommendation: find it on the 4-hour to daily, then enter on a lower timeframe.</li></ul>
+<h3>Trend continuation</h3>
+<p>For a valid break-and-retest level you need <strong>at least one structure point</strong>; then price breaks the zone, comes back, and retests it.</p>
+<div class="fig" data-fig="br_bear" data-cap="Bearish version: price breaks down through the zone, retests it from below, and continues down."></div>
+<h3>Taking the trade</h3>
+<ul><li>Go to a lower timeframe for the entry.</li><li>Wait for an <strong>engulfing candle</strong> confirmation (bullish for a bullish continuation).</li></ul>
+<div class="fig" data-fig="br_entry" data-cap="4-hour: dojis on the retest, then entry on the engulfing with a 1:2 risk-to-reward."></div>
+</section>
+
+<section class="ch" data-part="Part IV · Trading Strategies" data-title="Shift of Structure" data-src="fxalexg · shift of structure (change of structure)">
+<ul><li>The market moves in structure. <strong>Structure points</strong> are all the places where price is rejected and turns.</li></ul>
+<div class="fig" data-fig="sos_basic" data-cap="Structure points are the turns. Circled: a high and the low that follows."></div>
+<h3>When does it happen?</h3>
+<ol><li>A bullish market starts slowing down, the structure shifts, then it reverses.</li><li>The market hits a very strong resistance level that makes price reverse.</li></ol>
+<p>The same applies to bearish markets. It happens on all timeframes; the higher the timeframe, the more respected the shift.</p>
+<h3>Spotting a shift</h3>
+<div class="fig" data-fig="sos_shift" data-cap="Mark off the highs and lows. You can't have a lower high without a lower low. When price breaks the last lower high instead of making a new low, the structure has shifted."></div>
+<ul><li>In a bearish market, the shift is when price breaks the last lower high and fails to make a new lower low.</li><li>Highs and lows are measured at candle <strong>bodies</strong> (the open and close prices), not the wicks.</li></ul>
+<h3>Where to enter</h3>
+<ul><li>Wait for a higher low, then a bullish engulfing candle.</li><li><span class="red">SL</span> just below the last higher low, in case price retests. <span class="blue">TP</span> at 1:2.</li></ul>
+<div class="fig" data-fig="sos_entry" data-cap="After the shift: the first higher low, a bullish engulfing, and a 1:2 trade."></div>
+</section>
+
+<section class="ch" data-part="Part IV · Trading Strategies" data-title="Price Action and Support/Resistance" data-src="fxalexg · price action guide and vlogs">
+<h3>The ultimate guide to price action</h3>
+<ul><li>Alex's take: price action is the best way to see what the market is trying to tell you.</li><li>It tells you whether price will make a strong move up, down, or stay choppy: basically, will price retrace at a zone or break it?</li><li><strong>Price action is market intention.</strong></li></ul>
+<h3>Valid support and resistance</h3>
+<ul><li>A valid level has <strong>3 or more previous touches</strong>.</li><li>Key detail: after a very strong bullish engulfing, price should trend up. But if there's a resistance zone right above it, it almost never will.</li><li>If you're <span class="blue">buying</span> on a bullish engulfing, you want to be <span class="blue">above a support</span> level.</li><li>If you're <span class="red">selling</span> on a bearish engulfing, you want to be <span class="red">below a resistance</span> level.</li><li>An engulfing candle in the middle of the chart usually can't be confirmed by a zone.</li></ul>
+<div class="fig" data-fig="sr_valid" data-cap="Support (teal) and resistance (orange), each touched three times. The engulfing in the middle of the range, circled, has no zone behind it."></div>
+<h3>Proof it works</h3>
+<p>One of Alex's vlogs, <em>Turning $1,100 into $17,000 in only a month</em>, shows him flipping a small account with the same strategies he teaches.</p>
+</section>
+
+<section class="ch" data-part="Part IV · Trading Strategies" data-title="Risk Management" data-src="fxalexg · risk management">
+<p class="note">Profitable trading is impossible without risk management.</p>
+<h3>What is risk management?</h3>
+<ul><li>Knowing how much of your budget to put on each trade.</li><li>You deposit what you're willing to invest, and trade what you're willing to risk.</li></ul>
+<h3>The first mistake</h3>
+<p>It's a <strong>percentage</strong> system, not a dollar system. Pick a sustainable percentage to grow your account by, for example <strong>8–10% a month</strong>, which is doable. It makes a big difference on large accounts.</p>
+<div class="fig added" data-fig="risk_tiers" data-cap="The three approaches by risk per trade."></div>
+<h3>Conservative approach</h3>
+<ul><li>Risk 0.5–1% per trade: lower risk, more trades.</li><li>Recommended for lower timeframes and scalpers trading maybe 2–3 times a day.</li></ul>
+<h3>Standard industry approach</h3>
+<ul><li>Risk 1–2% per trade. Once you pick the percentage, stick to it.</li></ul>
+<div class="fig added" data-fig="risk_streak" data-cap="Risking 1% at 1:2 risk-to-reward, five wins in a row make about 10%."></div>
+<p class="note">Confidence makes you jump to 2% — don't. Stick to your percentage until the end of the month.</p>
+<h3>High-risk approach</h3>
+<ul><li>Risk 3–5% per trade. Only for a personal account or a small flipping account.</li></ul>
+<h3>Deciding what to risk</h3>
+<ul><li>At the start of each month, pick a percentage and stick to it for the whole month.</li><li>Risk a higher number in November, December, January, February and maybe March, when the market is most active, if you want to.</li></ul>
+<div class="journal"><span class="tag">Remember</span>The goal as a beginner trader is not to make money right away. It's to <strong>stop losing money</strong>, by finding a winning, profitable strategy.</div>
+</section>
+
+<section class="ch" data-part="Part IV · Trading Strategies" data-title="The One Strategy" data-src="fxalexg · the one strategy">
+<p>The strategy is made of three ones:</p>
+<div class="tiles"><div>One pattern<small>65–70% win rate</small></div><div>One session<small>trade the same hours</small></div><div>One trade a week<small>quality over quantity</small></div></div>
+<h3>Only trade one pattern</h3>
+<ul><li>The pattern should have a 65–70% win rate.</li><li>It's a pattern that keeps repeating itself on the charts time and time again.</li><li><span class="red">Don't</span> rely on indicators: trade the pattern at face value.</li></ul>
+<h3>Why only one pattern?</h3>
+<ul><li>Don't go for every pattern you notice. Quality over quantity.</li><li>According to him, fewer trades is more.</li></ul>
+<h3>What is my one pattern?</h3>
+<div class="journal"><span class="tag">My choice</span><strong>Break &amp; retest!</strong> My personal favorite.</div>
+<div class="fig" data-fig="one_br" data-cap="Break and retest: break the level, come back to it, continue."></div>
+</section>
+
+<!-- PART V -->
+<section class="ch" data-part="Part V · Mindset and Advanced Tools" data-title="10,000 Hours of Trading Knowledge" data-src="Craig Percoco · 10k hours worth of trading knowledge">
+<h3>1. Keep it simple</h3>
+<ul><li>Keep it very simple at the start. To be successful is to be consistent.</li><li>Don't let too many variables get in your head; it leads to paralysis.</li><li>Find a strategy, establish its rules, test the rules, evaluate the results.</li><li>Evaluate how many net units of risk (R) you won by the end of the month following that strategy.</li><li><span class="red">Follow your exact risk-to-reward rules so your results are countable.</span></li><li><span class="blue">Occam's razor:</span> the simplest solution is the right one.</li></ul>
+<h3>2. Focus on process</h3>
+<ul><li><span class="blue">Forget about money.</span> Be obsessed with learning from the strategy and your mistakes.</li><li>Don't keep chasing a profit number and changing strategies to get it.</li><li>Learn how your actions result in net risk returns over time.</li><li>Be <span class="blue">motivated</span> to be a profitable trader, not to get rich trading.</li><li>Before trading with real money, lock in these successful behaviors so they carry over.</li><li>Build a repetition of gaining units of risk, not an emotional connection to gaining money.</li></ul>
+<h3>3. Kill the finish-line profitability fantasy</h3>
+<ul><li>Stop dreaming of the end result. There is no perfect end result in trading.</li><li>All the best traders in the world have periods of drawdown and loss.</li><li>Don't act on intrusive thoughts like "is my strategy working?" or "why didn't I win?" Only act on +R or −R evidence.</li><li>The more you change your system and doubt it, the more you'll mess up.</li><li>The faster you accept that losing periods and unfavorable markets will happen, the faster you can adapt and set up a game plan to get through them.</li></ul>
+<h3>4. Preserve your capital</h3>
+<ul><li>The best traders in the world are defined by how little they lose. The best loser wins.</li><li>Have your own personal safeguard rules.</li></ul>
+<div class="journal"><span class="tag">Craig's rule</span>"If I lose <span class="red">3R</span> in a week of trading, I stop trading for that week and take time to digest what I did wrong."</div>
+<ul><li>A common mistake: "I took too many trades today / this week, I lost too much."</li><li><span class="red">Don't revenge trade.</span></li></ul>
+<h3>5. Master metacognition</h3>
+<p>The ability to detach from your own emotions so you can question your decision-making.</p>
+<h3>6. Test before live money</h3>
+<p>Follow the three-step process before trading with money, and be profitable before starting a live account.</p>
+<div class="fig" data-fig="three_step" data-cap="Replay the chart, then paper trade, then go live."></div>
+<h3>7. Conservative live trading</h3>
+<ul><li>Risk less money than you think when you go live.</li><li>Be patient while you learn how you respond when real money is on the line.</li></ul>
+<h3>8. Don't chase daily profit goals</h3>
+<p>If you're in a losing period, don't rush to trade more to make up for it.</p>
+<h3>9. Reverse-engineer success</h3>
+<ul><li>Master "proxy goals." Follow your system as closely as possible and figure out how many units of R it generates. That's the path to success.</li><li>Calculate total R per unit of time (a month, three months).</li></ul>
+<div class="formula"><span class="frac"><span class="red">$5K</span><span>your $ goal / month</span></span> ÷ <span class="frac"><span class="red">+15R</span><span>average R / month</span></span> = <span class="eq">goal risk per trade</span><br><small class="blue">The proxy goal: follow this number, not a daily target.</small></div>
+<ul><li>Don't jump straight to this number. It's a figure to work toward each month that sets you up for the bigger goal.</li></ul>
+<h3>10. Use percentage-based scaling</h3>
+<div class="fig" data-fig="pct_scaling" data-cap="Risking 5% per trade: each +3R win grows the account, so the dollar value of 1R grows with it."></div>
+<ul><li>Risk based on the current size of your account, not what you started with.</li><li>Sticking to this from the start is <span class="red">critical</span>.</li><li>Next: figure out what to start with, and how to do it with a prop firm / funded account.</li><li>Figure out how you'll follow the funded account's rules, and calculate your per-trade risk so you never break them.</li></ul>
+<h4>Look at losses in succession</h4>
+<ul><li>Look back at your data to see how likely you are to have several losses in a row.</li><li>What is your longest losing streak? Size your per-trade risk so that streak doesn't break the prop firm's rules.</li></ul>
+<h3>11. Surroundings and community</h3>
+<ul><li>Don't tell everyone what you're doing. People naturally give the opposite, wrong advice and fill your head.</li><li>Have accountability.</li><li>Trading alone is hard, but the wrong trading partner can steer you in the opposite direction.</li><li>Be around like-minded people who choose to follow a system.</li></ul>
+</section>
+
+<section class="ch" data-part="Part V · Mindset and Advanced Tools" data-title="Fibonacci Trading" data-src="Mind Math Money · Master Fibonacci Trading in 85 Minutes">
+<h3>Where Fibonacci comes from</h3>
+<ul><li>Fibonacci comes from the golden ratio.</li><li>The rule: each number is the two before it added together: 1, 1, 2, 3, 5, 8, 13, 21, 34…</li><li>A number divided by the next one (21 ÷ 34) ≈ <span class="blue">0.618</span>.</li><li>A number divided by the one before (34 ÷ 21) ≈ <span class="blue">1.618, the golden ratio</span>.</li><li>In trading, these ratios become the levels where price often reacts.</li></ul>
+<div class="fig added" data-fig="golden" data-cap="The golden ratio drawn out: squares sized 1, 1, 2, 3, 5, 8 build a 13 × 8 rectangle, and the spiral through them is the golden spiral."></div>
+<h3>Why do Fib levels work?</h3>
+<ul><li><strong>Dow Theory:</strong> pullbacks tend to retrace 1/3 to 2/3 of the prior move. Fibonacci's 0.382 to 0.618 sharpens that same idea.</li></ul>
+<div class="fig" data-fig="fib_dow" data-cap="After a rise to the high (0.0), the pullback lands between 0.382 and 0.618: the Dow Theory zone."></div>
+<ul><li>Millions of traders watch these levels. The more people believe it, the more likely it is to happen.</li><li>Levels are <span class="blue">zones</span>, not exact prices, and work best in trending markets.</li></ul>
+<h3>How to draw Fib correctly</h3>
+<ul><li>Anchor on the latest completed impulse: the strong move that made a new HH or LL.</li><li>Uptrend: swing low to swing high. Downtrend: swing high to swing low.</li><li>Draw from wick to wick, but bodies also work.</li></ul>
+<h3>The 3 Fibonacci entry zones</h3>
+<div class="fig added" data-fig="fib_zones" data-cap="The three entry zones on one pullback."></div>
+<ul><li><span class="blue">Shallow zone (0.382–0.5):</span> pullbacks in stronger trends.</li><li><span class="blue">Golden zone (0.5–0.618):</span> the most popular entry area.</li><li><span class="blue">Deep zone (0.618–0.786):</span> pullbacks in weaker trends. Includes the golden pocket (0.618–0.65) and ICT's OTE (optimal trade entry, 0.62–0.79).</li></ul>
+<p class="note">Remember: the stronger the trend, the shallower the pullback.</p>
+<h3>Fibonacci extensions: where to take profit</h3>
+<ul><li>The trend-based Fib extension uses three clicks: swing low, swing high, pullback low.</li><li><strong>1.0:</strong> the measured move (the next impulse equals the last one). First target.</li><li><strong>1.618:</strong> the golden-ratio target in strong trends.</li><li><strong>2.618:</strong> parabolic moves (all-time-high breakouts), when price reaches untested territory. A potential TP.</li></ul>
+<div class="fig" data-fig="fib_ext" data-cap="Measure the impulse A→B (100 points), then copy the same distance up from the pullback low C to get target D at 1.0."></div>
+<p class="note">Take partial profits at 1.0 and let the rest run toward 1.618.</p>
+<h3>Location confluence: stack a second reason</h3>
+<ul><li><strong>Support &amp; resistance:</strong> old resistance flipping to support inside the zone (in bullish markets).</li></ul>
+<div class="fig" data-fig="flip_sr" data-cap="Price breaks above the old resistance, comes back, and holds it as support."></div>
+<ul><li><strong>Moving averages:</strong> a rising 21 or 50 EMA (exponential moving average) in the zone.</li><li><strong>Volume profile:</strong> a POC (point of control, the highest-volume price) in the zone.</li><li><strong>Fibonacci cluster:</strong> levels from two different swings at the same price level.</li></ul>
+<div class="fig" data-fig="fib_cluster" data-cap="A level from the first swing lines up with a level from the second swing."></div>
+<p class="note">The more of these are true, the more likely the trade is to succeed.</p>
+<h3>Stop loss and invalidation</h3>
+<ul><li><span class="blue">Method A, trigger stop:</span> just below the candle or pattern you entered on (most common, tightest).</li><li><span class="blue">Method B, Fibonacci stop:</span> just below 0.786. A pullback that deep means the setup has likely failed.</li><li><span class="blue">Method C, structural stop (conservative):</span> below the swing low (1.0). A break means the uptrend idea is wrong.</li><li>If price never reaches the zone, no trade. A missed trade costs nothing.</li></ul>
+<h3>Best timeframes for Fib</h3>
+<ul><li>Works on all timeframes and markets. Higher timeframes (D, W, 4hr) are more respected.</li><li><strong>Swing trading:</strong> zone on the daily or 4hr, trigger on the 1hr.</li><li><strong>Day trading:</strong> zone on the 1hr, trigger on the 5m or 15m.</li></ul>
+<h3>Fibonacci and Elliott Wave</h3>
+<p><strong>Elliott Wave:</strong> trends move in 5 waves: 3 impulse waves and <span class="red">2 corrective waves</span>.</p>
+<div class="fig" data-fig="elliott" data-cap="Waves 1, 3 and 5 push the trend; waves 2 and 4 (red) correct it."></div>
+<ul><li>Wave 2 often retraces 0.5–0.618 of wave 1.</li><li>Wave 3 often extends to 1.618 of wave 1.</li><li>Wave 4 often retraces about 0.382 of wave 3.</li></ul>
+<h3>4 common, devastating Fibonacci mistakes</h3>
+<ol><li>Drawing on random or unfinished swings.</li><li>Redrawing the tool until it "fits" past price (hindsight).</li><li>Using Fib in sideways markets with no clear trend.</li><li>Buying the level with no TP or stop loss.</li></ol>
+<h3>The complete Fibonacci trading strategy</h3>
+<ol><li><span class="blue">Step 1:</span> draw the retracement on the latest impulse of a clear trend.</li><li><span class="blue">Step 2:</span> wait for price to enter a zone with location confluence.</li><li><span class="blue">Step 3:</span> enter on a trigger, with the stop below 0.786, the previous level, or the swing low.</li><li><span class="blue">Step 4:</span> choose a TP level and stick to it (1:2, 1:3). You can take a percentage off at a certain level (50%), but keep that percentage consistent.</li></ol>
+</section>
+
+<section class="ch" data-part="Part V · Mindset and Advanced Tools" data-title="JadeCap's Scalping Strategy" data-src="JadeCap's Trading Strategy, explained by NEXOR">
+<div class="journal"><span class="tag">Note</span>This strategy is <strong>very advanced</strong>. These are my first notes on it, and it needs further research and learning before I'd trade it.</div>
+<h3>The setup</h3>
+<ul><li><strong>Scalping version:</strong> the 1hr chart sets the bias (macro), the 5m chart gives the entry (micro).</li><li><strong>Session:</strong> 9–11 AM New York time (UTC−4).</li><li><strong>Market:</strong> NASDAQ.</li></ul>
+<h3>1hr bullish bias</h3>
+<div class="fig" data-fig="jc_bias" data-cap="The 1hr chart is trending up, making higher highs and higher lows, so only long setups are taken."></div>
+<h3>The 5m entry</h3>
+<div class="fig" data-fig="jc_entry" data-cap="Draw the Fib from the swing (1 to 0). Below 0.5 is the discount zone. After a 5m lower low, price comes back to an order block in the discount zone, and the entry is taken there."></div>
+<ul><li>Wait for price to pull back below the 0.5 Fib level into the <strong>discount zone</strong>.</li><li>Look for the <span class="red">5m HL</span> and <span class="red">5m LL</span> structure, then a pullback into the <strong>order block</strong> (orange) for the entry.</li></ul>
+<h3>Target 3 things</h3>
+<ul><li>1hr highs and lows</li><li>Clean 5m highs and lows</li><li><span class="blue">Session highs and lows</span></li></ul>
+<p>Risk to reward: <strong>1:3</strong>.</p>
+</section>
+
+<section class="ch" data-kind="outro"data-part="After the last lesson" data-title="Where I'm Headed" data-src="My plan from here">
+<p>The Udemy course mostly focuses on business and on <em>investing</em> in stocks rather than <em>trading</em> them. It gave me a strong foundation: types of stocks and where they come from, ratios for sales, inventory, risk, growth and value, how a company goes public, and much more. Now I need to branch off and start trading: finding strategies, and learning by trial and error in the market.</p>
+<h3>My plan</h3>
+<ul>
+<li><strong>Trade with an AI study partner.</strong> I connected Claude to my TradingView and set it to watch the strategy videos with me. It learns only from that information, helps me with my trading, and corrects me when I make a mistake.</li>
+<li><strong>Paper trade first.</strong> I practice on paper, and only enter the real market when price meets my planned entry.</li>
+<li><strong>Use the strategies in this journal:</strong> head and shoulders, the countertrade retest, change (shift) of structure, and break and retest as my one pattern.</li>
+<li><strong>Follow the risk rules.</strong> Pick a percentage at the start of each month and stick to it. Scalping calls for the conservative approach.</li>
+<li><strong>Learn from fxalexg.</strong> He's my main source and tutor: a full-time trader for six years who makes educational videos on strategies that directly make money and exactly how to execute them, including how to read candles to judge price action.</li>
+<li><strong>Keep the dividend side.</strong> Charting is my main approach, with passive dividend investing on the side.</li>
+</ul>
+<div class="journal"><span class="tag">For the next student heading towards the market</span>Start with the basics and one good course, take clean notes, and don't try to become an expert trader in three months. Build the foundation first; the strategies make sense after that.</div>
+<h3>Did I reach my goal?</h3>
+<p>Yes. In August I didn't know where to start. By November I had worked through nine sections of the Udemy course and my GOA Investing I class, and I filled this notebook along the way.</p>
+<p>Going back to how I said I'd measure it: I can explain how the stock market works, from how a company goes public to how supply and demand move a share price. I can analyze a stock on my own with valuation, profitability, liquidity and debt ratios, like I did when I compared Hormel and Beyond Meat, and I compare stocks on screeners like Finviz and Investing.com. I also know the difference between growth, value and dividend stocks and which one fits a goal.</p>
+<p>I went further than the goal asked, too. I learned to read charts, found the trading strategies I want to use, and I'm practicing them on a paper account before I risk real money. The last part of my goal was to publish what I learned for other beginners, and this book is that.</p>
+</section>
+
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+(function(){
+"use strict";
+/* ================= SVG DRAWING KIT (pen + highlighter style) ================= */
+const C={ink:'var(--ink)',pen:'var(--pen)',red:'var(--red)',or:'var(--hl-orange)',te:'var(--hl-teal)',mute:'var(--mute)',bull:'var(--bull)',bear:'var(--bear)',rule:'var(--rule)',paper:'var(--paper)'};
+const f=n=>Math.round(n*10)/10;
+const svg=(w,h,body,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label||''}">${body}</svg>`;
+const P=(pts,c=C.ink,sw=1.6,dash)=>`<polyline points="${pts.map(p=>f(p[0])+','+f(p[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const L=(x1,y1,x2,y2,c=C.ink,sw=1.2,dash)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const T=(x,y,s,o={})=>`<text x="${f(x)}" y="${f(y)}" fill="${o.c||C.ink}" font-size="${o.s||9}" text-anchor="${o.a||'start'}"${o.w?` font-weight="${o.w}"`:''}${o.i?' font-style="italic"':''}>${s}</text>`;
+const Z=(x,y,w,h,c=C.or,op=.55)=>`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${c}" opacity="${op}" rx="1.5"/>`;
+const R=(x,y,w,h,c=C.ink,sw=1.2,fill='none',rx=3)=>`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${fill}" stroke="${c}" stroke-width="${sw}" rx="${rx}"/>`;
+const O=(x,y,r=4,c=C.pen,sw=1.3,fill='none')=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${fill}" stroke="${c}" stroke-width="${sw}"/>`;
+function AR(x1,y1,x2,y2,c=C.pen,sw=1.4,head=6){const a=Math.atan2(y2-y1,x2-x1);const p1=[x2-head*Math.cos(a-.45),y2-head*Math.sin(a-.45)],p2=[x2-head*Math.cos(a+.45),y2-head*Math.sin(a+.45)];return L(x1,y1,x2,y2,c,sw)+P([p1,[x2,y2],p2],c,sw)}
+/* candle: x center, o,h,l,c are y-coords (smaller y = higher price) */
+function K(x,o,h,l,c,w=8){const up=c<o;const col=up?C.bull:C.bear;const top=Math.min(o,c),bot=Math.max(o,c);const bh=Math.max(bot-top,1.2);
+  return L(x,h,x,l,col,1.2)+`<rect x="${f(x-w/2)}" y="${f(top)}" width="${f(w)}" height="${f(bh)}" fill="${col}" stroke="${col}" stroke-width="1" rx="1"/>`}
+function KS(list,x0,dx,w){return list.map((k,i)=>K(x0+i*dx,k[0],k[1],k[2],k[3],w)).join('')}
+const mirrorK=(list,H)=>list.map(k=>[H-k[0],H-k[2],H-k[1],H-k[3]]);
+const mirrorPts=(pts,H)=>pts.map(p=>[p[0],H-p[1]]);
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function walk(seed,n,start,vol,drift=0){const r=rng(seed);let v=start;const out=[v];for(let i=1;i<n;i++){v+= (r()-.5)*vol + drift;out.push(v)}return out}
+function rrBox(x,y,w,riskH,rewardH,dir){ // dir 'long' or 'short'; y = entry line
+  if(dir==='long') return Z(x,y,w,riskH,C.or,.6)+Z(x,y-rewardH,w,rewardH,C.te,.55);
+  return Z(x,y-riskH,w,riskH,C.or,.6)+Z(x,y,w,rewardH,C.te,.55)}
+const lbl=(x,y,s,c=C.ink,a='start',sz=8.5)=>T(x,y,s,{c,a,s:sz});
+
+/* ================= FIGURES ================= */
+const FIG={
+intro_ma(){ // candles dip then rise, MA line
+  const closes=[60,57,62,55,50,46,48,42,45,52,50,58,62,60,68,72,70,78];
+  const ks=[];let prev=64;closes.forEach((c,i)=>{const o=prev;const h=Math.min(o,c)-3-(i%3);const l=Math.max(o,c)+3+(i%2)*2;ks.push([o,h,l,c]);prev=c});
+  const ma=closes.map((c,i)=>{const s=closes.slice(Math.max(0,i-3),i+1);return s.reduce((a,b)=>a+b)/s.length});
+  const x0=18,dx=16;
+  return svg(320,110,KS(ks,x0,dx,8)+P(ma.map((m,i)=>[x0+i*dx,m]),C.pen,1.8)+lbl(x0+17*dx-4,ma[17]-8,'moving average',C.pen,'end')+lbl(x0+6*dx,98,'below the line: weakness',C.red,'middle')+lbl(x0+14*dx,30,'above: strength',C.bull,'middle'),'Candles with a moving average');
+},
+supply_demand(){
+  return svg(300,170,
+   L(40,10,40,150,C.ink,1.4)+L(40,150,280,150,C.ink,1.4)+T(18,80,'Price',{s:9,a:'middle',c:C.mute})+T(160,166,'Quantity',{s:9,a:'middle',c:C.mute})+
+   L(60,20,260,140,C.pen,2)+L(60,140,260,20,C.red,2)+T(262,145,'Demand',{c:C.pen,s:9})+T(262,22,'Supply',{c:C.red,s:9})+
+   O(160,80,4,C.ink,1.4,C.paper)+L(40,80,160,80,C.mute,1,'3 3')+L(160,80,160,150,C.mute,1,'3 3')+T(166,76,'equilibrium',{s:8.5,c:C.ink})+
+   AR(100,40,100,22,C.bull,1.4)+T(104,35,'more buyers → price up',{s:8,c:C.bull})+AR(210,118,210,136,C.bear,1.4)+T(206,126,'more sellers → price down',{s:8,c:C.bear,a:'end'})
+  ,'Supply and demand curves');
+},
+risk_return(){
+  const pts=[[50,140],[95,124],[140,104],[185,76],[230,40]];const names=['Cash','Bonds','Property','Stocks / shares','Crypto'];
+  let b=Z(40,90,120,62,C.te,.18)+Z(160,10,130,142,C.or,.16)+T(100,158,'defensive assets',{s:8,a:'middle',c:C.mute})+T(225,158,'growth assets',{s:8,a:'middle',c:C.mute});
+  b+=L(40,10,40,150,C.ink,1.3)+L(40,150,290,150,C.ink,1.3)+T(14,80,'Return',{s:8.5,c:C.mute,a:'middle'});
+  b+=`<path d="M45 145 C 120 130, 190 90, 285 20" fill="none" stroke="${C.pen}" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+  pts.forEach((p,i)=>{b+=O(p[0],p[1],4,C.ink,1.3,C.paper)+T(p[0]+7,p[1]+(i>2?-4:12),names[i],{s:8.5,c:C.ink})});
+  b+=T(285,170,'Expected risk →',{s:8.5,c:C.mute,a:'end'});
+  return svg(300,175,b,'Risk and return of asset classes');
+},
+allocation(){
+  const rows=[['100% bonds',6.3,'20 of 96'],['20% stocks · 80% bonds',7.5,'16 of 96'],['60% stocks · 40% bonds',9.9,'22 of 96'],['100% stocks',12.3,'25 of 96']];
+  const x0=128,max=14,w=150;let b='';
+  rows.forEach((r,i)=>{const y=12+i*30;const bw=r[1]/max*w;b+=T(x0-6,y+11,r[0],{s:8.5,a:'end'})+Z(x0,y,bw,16,i<2?C.te:C.or,.7)+T(x0+bw+5,y+11,r[1]+'%',{s:9,w:600,c:C.pen})+T(x0+bw+5,y+22,'loss years '+r[2],{s:7.2,c:C.mute})});
+  [0,5,10].forEach(v=>{const x=x0+v/max*w;b+=L(x,8,x,128,C.rule,1)+T(x,138,v+'%',{s:7.5,a:'middle',c:C.mute})});
+  return svg(310,142,b,'Average annual returns by allocation');
+},
+timeframes(){
+  const items=['Scalper','Day trader','Swing trader','Position trader','Part-time investor','Buy & hold'];const hold=['minutes','min–hours','hours–days','days–weeks','weeks–months','years'];
+  let b='';const x0=22,dx=55;
+  b+=`<defs><linearGradient id="tfg" x1="0" x2="1"><stop offset="0" stop-color="var(--hl-orange)" stop-opacity=".7"/><stop offset="1" stop-color="var(--hl-teal)" stop-opacity=".7"/></linearGradient></defs>`;
+  b+=`<rect x="12" y="44" width="296" height="8" rx="4" fill="url(#tfg)"/>`;
+  items.forEach((s,i)=>{const x=x0+i*dx;b+=O(x,48,4.2,C.ink,1.3,C.paper)+T(x,34,s,{s:8,a:'middle',w:600})+T(x,68,hold[i],{s:7.5,a:'middle',c:C.mute})});
+  b+=AR(150,86,20,86,C.red,1.3)+AR(170,86,300,86,C.bull,1.3)+T(20,98,'technical analysis',{s:8.5,c:C.red})+T(300,98,'fundamental analysis',{s:8.5,c:C.bull,a:'end'});
+  return svg(320,104,b,'Trader timeframes');
+},
+stylebox(){
+  let b='';const x0=70,y0=18,s=56;const cols=['Value','Blend','Growth'],rows=['Large','Mid','Small'];
+  cols.forEach((c,i)=>b+=T(x0+i*s+s/2,12,c,{s:9,a:'middle',w:600,c:C.pen}));
+  rows.forEach((r,j)=>b+=T(x0-8,y0+j*s+s/2+3,r,{s:9,a:'end',w:600,c:C.pen}));
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)b+=R(x0+i*s,y0+j*s,s,s,C.ink,1.1,'none',0);
+  b+=Z(x0+2,y0+2,s-4,s-4,C.te,.35)+T(x0+s/2,y0+s/2+3,'dividend',{s:7.5,a:'middle',c:C.ink})+T(x0+s/2,y0+s/2+13,'payers',{s:7.5,a:'middle',c:C.ink});
+  b+=Z(x0+s+2,y0+2,s-4,s-4,C.pen,.12)+T(x0+1.5*s,y0+s/2+3,'S&amp;P 500',{s:7.5,a:'middle'});
+  b+=Z(x0+2*s+2,y0+2*s+2,s-4,s-4,C.or,.4)+T(x0+2.5*s,y0+2.5*s+3,'high risk,',{s:7.5,a:'middle'})+T(x0+2.5*s,y0+2.5*s+13,'high growth',{s:7.5,a:'middle'});
+  b+=T(x0+3*s+8,y0+1.5*s,'market',{s:8,c:C.mute})+T(x0+3*s+8,y0+1.5*s+10,'cap ↕',{s:8,c:C.mute});
+  return svg(300,190,b,'Style box');
+},
+garp(){
+  return svg(300,46,`<rect x="20" y="16" width="260" height="10" rx="5" fill="${C.rule}"/>`+Z(20,16,85,10,C.or,.7)+Z(195,16,85,10,C.te,.7)+Z(112,13,76,16,C.pen,.25)+
+   T(40,42,'Growth',{s:9,w:600,a:'middle'})+T(150,42,'GARP',{s:10,w:700,a:'middle',c:C.pen})+T(260,42,'Value',{s:9,w:600,a:'middle'})+T(150,9,'somewhat undervalued + sustainable growth',{s:7.5,a:'middle',c:C.mute}),'GARP between growth and value');
+},
+swot(){
+  const q=[['Strengths','internal · helpful',C.te],['Weaknesses','internal · harmful',C.or],['Opportunities','external · helpful',C.te],['Threats','external · harmful',C.or]];
+  let b=T(105,10,'Helpful',{s:8.5,a:'middle',c:C.mute})+T(215,10,'Harmful',{s:8.5,a:'middle',c:C.mute})+T(40,52,'Internal',{s:8.5,a:'end',c:C.mute})+T(40,122,'External',{s:8.5,a:'end',c:C.mute});
+  q.forEach((v,i)=>{const x=50+(i%2)*110,y=16+Math.floor(i/2)*70;b+=Z(x,y,106,66,v[2],.3)+R(x,y,106,66,C.ink,1,'none',4)+T(x+53,y+30,v[0][0],{s:16,w:700,a:'middle',c:C.pen})+T(x+53,y+46,v[0],{s:9,w:600,a:'middle'})+T(x+53,y+58,v[1],{s:7,a:'middle',c:C.mute})});
+  return svg(280,160,b,'SWOT grid');
+},
+porter(){
+  const box=(x,y,w,h,t1,t2)=>R(x,y,w,h,C.pen,1.3,'none',6)+T(x+w/2,y+h/2-1,t1,{s:8.5,a:'middle',w:600})+(t2?T(x+w/2,y+h/2+10,t2,{s:8.5,a:'middle',w:600}):'');
+  let b=Z(105,72,110,46,C.or,.35)+box(105,72,110,46,'Competitive rivalry','within the industry');
+  b+=box(110,4,100,40,'Threat of','new entrants')+box(110,146,100,40,'Threat of','substitutes')+box(2,74,86,42,'Bargaining power','of suppliers')+box(232,74,86,42,'Bargaining power','of customers');
+  b+=AR(160,46,160,70)+AR(160,144,160,120)+AR(90,95,103,95)+AR(230,95,217,95);
+  return svg(320,190,b,"Porter's five forces");
+},
+equity(){
+  let b=Z(40,20,70,150,C.te,.45)+R(40,20,70,150,C.ink,1.2,'none',2)+T(75,92,'Assets',{s:10,w:700,a:'middle'})+T(75,106,'$100m',{s:10,a:'middle',c:C.pen,w:600});
+  b+=Z(170,20,70,120,C.or,.45)+R(170,20,70,120,C.ink,1.2,'none',2)+T(205,76,'Liabilities',{s:9.5,w:700,a:'middle'})+T(205,90,'$80m',{s:10,a:'middle',c:C.pen,w:600})+T(205,102,'debt, bonds',{s:7.5,a:'middle',c:C.mute});
+  b+=Z(170,140,70,30,C.pen,.22)+R(170,140,70,30,C.ink,1.2,'none',2)+T(205,154,'Equity $20m',{s:8.5,w:700,a:'middle'})+T(205,165,'owners\' share',{s:7,a:'middle',c:C.mute});
+  b+=T(140,98,'=',{s:20,a:'middle',c:C.pen,w:700})+AR(290,155,245,155,C.red,1.2)+T(292,150,'stocks are',{s:8,c:C.red})+T(292,161,'bought from',{s:8,c:C.red})+T(292,172,'this pool',{s:8,c:C.red});
+  return svg(340,180,b,'Accounting equation blocks');
+},
+waterfall(){
+  const steps=[['Sales',100,'t'],['Cost of goods',-60,'d'],['Gross profit',40,'t'],['Operating exp.',-25,'d'],['Operating income',15,'t'],['Other income',2,'u'],['Pre-tax income',17,'t'],['Income tax',-4,'d'],['Net income',13,'t']];
+  const sc=1.25,base=140,x0=14,bw=26,gap=8;let b=L(8,base,320,base,C.ink,1);let level=0;
+  steps.forEach((s,i)=>{const x=x0+i*(bw+gap);let y,h,col;
+    if(s[2]==='t'){level=s[1];y=base-level*sc;h=level*sc;col=i===steps.length-1?C.pen:C.te}
+    else{const nl=level+s[1];y=base-Math.max(level,nl)*sc;h=Math.abs(s[1])*sc;col=s[1]<0?C.or:C.te;level=nl}
+    b+=Z(x,y,bw,h,col,s[2]==='t'?.7:.55)+T(x+bw/2,y-3,(s[1]>0&&s[2]!=='t'?'+':'')+s[1],{s:7.5,a:'middle',w:600,c:s[1]<0?C.red:C.ink});
+    const words=s[0].split(' ');words.forEach((wd,k)=>b+=T(x+bw/2,base+10+k*8.5,wd,{s:6.8,a:'middle',c:C.mute}));
+  });
+  return svg(326,168,b,'Income statement waterfall');
+},
+cheatsheet(){
+  const rows=[['P/E','lower than industry (avg ~13–25)'],['PEG','under 1.0 (GARP: near 0.5)'],['P/S','1.0–2.0 · under 1 excellent'],['P/B','1.0–3.0 · under 1 excellent'],['EV/Revenue','1.0–3.0 · lower = better'],['EV/EBITDA','under 10 · low and positive'],['P/CF','10 or less'],['P/FCF','15 or less']];
+  let b=R(2,2,316,rows.length*19+26,C.pen,1.4,'none',8)+T(14,19,'VALUATION CHEAT SHEET',{s:8.5,w:700,c:C.red});
+  rows.forEach((r,i)=>{const y=34+i*19;b+=(i%2?'':Z(6,y-12,308,18,C.te,.14))+T(14,y,r[0],{s:9.5,w:700,c:C.pen})+T(96,y,r[1],{s:9})});
+  return svg(320,rows.length*19+30,b,'Valuation ratio cheat sheet');
+},
+payout(){
+  const segs=[[0,50,'excellent',C.te,.75],[50,60,'good',C.te,.45],[60,70,'OK',C.or,.35],[70,100,'caution',C.or,.75]];const x0=16,w=288;let b='';
+  segs.forEach(s=>{const x=x0+s[0]/100*w,ww=(s[1]-s[0])/100*w;b+=Z(x,14,ww,16,s[3],s[4])+T(x+ww/2,44,s[2],{s:8.5,a:'middle',w:600,c:s[2]==='caution'?C.red:C.ink})});
+  [0,50,60,70,100].forEach(v=>{const x=x0+v/100*w;b+=L(x,10,x,32,C.ink,1)+T(x,8,v+'%',{s:7.5,a:'middle',c:C.mute})});
+  return svg(320,50,b,'Dividend payout ratio ranges');
+},
+candle_anatomy(){
+  const one=(x,up)=>{const col=up?C.bull:C.bear;const t=48,bt=108;let b=L(x,20,x,136,col,1.6)+`<rect x="${x-14}" y="${t}" width="28" height="${bt-t}" fill="${col}" rx="2"/>`;
+    const lab=up?['high','close','open','low']:['high','open','close','low'];const ys=[20,t,bt,136];
+    lab.forEach((s,i)=>b+=L(x+16,ys[i],x+30,ys[i],C.mute,1,'2 2')+T(x+34,ys[i]+3,s+(i===0?' (upper wick)':i===3?' (lower wick)':''),{s:8.5}));
+    b+=AR(x-30,up?120:36,x-30,up?36:120,col,1.5)+T(x,158,up?'Bullish':'Bearish',{s:10,w:700,a:'middle',c:col});return b};
+  return svg(330,166,one(60,true)+one(220,false)+T(122,82,'body',{s:8,c:C.mute,a:'middle'}),'Candlestick anatomy');
+},
+doji(){
+  return svg(300,70,L(150,6,150,64,C.ink,1.6)+L(138,35,162,35,C.ink,3)+lbl(170,20,'long wicks: buyers and sellers both tried',C.mute)+lbl(170,38,'open ≈ close: indecision',C.pen)+KS([[40,30,58,24],[28,18,44,16]],40,18,9)+KS([[24,16,44,40],[40,34,60,52]],250,18,9),'Doji');
+},
+strong_candles(){
+  let b=T(50,12,'Engulfing',{s:9,w:700,a:'middle',c:C.pen})+K(38,44,38,56,52,7)+K(58,56,24,62,30,13);
+  b+=T(150,12,'Marubozu',{s:9,w:700,a:'middle',c:C.pen})+K(136,72,72,22,22,13)+K(164,22,22,72,72,13);
+  b+=T(255,12,'Long tails',{s:9,w:700,a:'middle',c:C.pen})+K(236,34,30,76,28,10)+K(256,28,24,74,32,10)+K(276,62,18,66,58,10);
+  b+=lbl(50,92,'eats the previous candle',C.mute,'middle',7.5)+lbl(150,92,'no rejection at all',C.mute,'middle',7.5)+lbl(255,92,'price rejecting a level',C.mute,'middle',7.5);
+  return svg(310,98,b,'Strong candles');
+},
+big_engulf(){
+  return svg(300,80,KS([[40,36,46,42],[42,38,48,44],[44,40,52,48],[48,44,56,52]],60,20,10)+K(150,54,10,60,14,14)+T(172,22,'eats up the last 3–4 candles',{s:8.5})+T(172,36,'completely engulfed',{s:8.5})+T(172,50,'= strong confirmation',{s:8.5,c:C.bull,w:600}),'Big engulfing candle');
+},
+trends(){
+  const up=[[10,110],[40,80],[60,92],[95,55],[115,70],[150,30]];const dn=mirrorPts(up,120).map(p=>[p[0]+160,p[1]]);
+  let b=P(up,C.bull,2)+P(dn,C.bear,2);
+  [[1,'HH'],[2,'HL'],[3,'HH'],[4,'HL'],[5,'HH']].forEach(([i,s])=>b+=T(up[i][0],up[i][1]+(s==='HH'?-6:13),s,{s:8,a:'middle',c:C.pen,w:600}));
+  [[1,'LL'],[2,'LH'],[3,'LL'],[4,'LH'],[5,'LL']].forEach(([i,s])=>b+=T(dn[i][0],dn[i][1]+(s==='LH'?-6:13),s,{s:8,a:'middle',c:C.red,w:600}));
+  b+=T(80,128,'Uptrend',{s:9.5,w:700,a:'middle',c:C.bull})+T(240,128,'Downtrend',{s:9.5,w:700,a:'middle',c:C.bear});
+  return svg(320,134,b,'Uptrend and downtrend');
+},
+change_down(){return changeFig(false)},
+change_up(){return changeFig(true)},
+ranging(){
+  const pts=[[10,70],[40,22],[70,78],[105,24],[135,76],[170,22],[200,78],[235,26],[265,74],[290,40]];
+  return svg(300,100,Z(6,14,288,10,C.or,.5)+Z(6,74,288,10,C.te,.5)+P(pts,C.ink,1.8)+T(296,12,'resistance',{s:8,a:'end',c:C.mute})+T(296,96,'support',{s:8,a:'end',c:C.mute}),'Sideways market');
+},
+momentum_gain(){
+  let b=P([[10,100],[22,90],[28,94],[40,80],[46,84],[58,68],[64,72],[76,56],[82,60],[95,42],[100,46],[112,28]],C.bull,1.8)+T(60,118,'tight movement: buyers in control',{s:7.5,a:'middle',c:C.bull})+AR(112,28,124,16,C.bull);
+  b+=KS([[96,92,100,90],[92,86,96,82],[84,76,88,72],[74,62,78,56],[58,44,62,36],[38,20,42,12]],180,22,11)+T(235,118,'candles growing: trade with it',{s:7.5,a:'middle',c:C.bull});
+  return svg(310,124,b,'Momentum gain');
+},
+momentum_loss(){
+  let b=P([[6,96],[16,88],[22,91],[32,80],[38,83],[48,72],[56,40],[64,74],[74,30],[84,66],[92,38]],C.ink,1.6)+Z(52,26,46,54,C.or,.25)+T(50,112,'1 · wide swings',{s:7.5,a:'middle',c:C.red});
+  b+=KS([[90,58,94,40],[42,34,46,30],[30,26,32,24],[24,21,26,22]],118,13,9)+T(138,112,'2 · shrinking',{s:7.5,a:'middle',c:C.red});
+  b+=KS([[20,18,44,40],[40,38,62,58],[58,56,78,74],[74,64,80,66]],202,15,9)+T(232,112,'3 · color change',{s:7.5,a:'middle',c:C.red})+AR(255,62,268,48,C.bull,1.3)+T(270,48,'?',{s:9,w:700,c:C.bull});
+  return svg(300,118,b,'Momentum loss');
+},
+p_engulf(){return patternFig([[40,36,46,44],[46,22,52,26]],'buy',[52])},
+p_pin(){return patternFig([[30,26,62,26],[28,16,32,18]],'buy',[62])},
+p_cont(){return patternFig([[60,30,64,32],[32,30,44,40],[40,10,44,14]],'buy',[44])},
+p_rev(){return patternFig([[14,12,46,44],[42,40,56,52],[52,10,56,12]],'buy',[56])},
+p_break(){return patternFig([[48,46,52,50],[50,47,53,48],[48,46,52,49],[49,14,52,16]],'buy',[53])},
+p_shrink(){return patternFig([[14,12,34,32],[32,30,44,42],[42,40,48,46],[46,14,50,16]],'buy',[50])},
+stars(){
+  let b=T(70,10,'Evening star',{s:9,w:700,a:'middle',c:C.pen})+R(28,16,86,74,C.mute,1,'none',4)+KS([[70,22,74,30],[28,20,30,24],[26,24,64,58]],46,24,12);
+  b+=T(230,10,'Morning star',{s:9,w:700,a:'middle',c:C.pen})+KS([[26,22,66,60],[62,58,74,66],[62,22,70,28]],206,24,12)+AR(186,40,198,58,C.bear,1.3)+AR(268,58,280,38,C.bull,1.3);
+  b+=Z(186,74,104,8,C.te,.45)+T(238,96,'at a support level',{s:7.5,a:'middle',c:C.mute})+Z(18,12,106,8,C.or,.4)+T(70,104,'at the top of a move',{s:7.5,a:'middle',c:C.mute});
+  return svg(310,108,b,'Evening and morning star');
+},
+sample_chart(){
+  const v=[70,70,68,66,64,60,56,48,40,34,46,56,50,60,66,58,52,44,40,52,74,96,86,70,58,62,48,56,66];
+  const pts=v.map((y,i)=>[20+i*9.6,y]);let b=L(18,6,18,110,C.ink,1.2)+L(18,110,300,110,C.ink,1.2)+P(pts,C.pen,1.7);
+  b+=L(70,34,120,34,C.red,1)+T(98,26,'chart high',{s:8,c:C.red,a:'middle'})+L(195,96,245,96,C.red,1)+T(220,108,'chart low',{s:8,c:C.red,a:'middle'})+O(pts[0][0],pts[0][1],3.5,C.red)+O(pts[pts.length-1][0],pts[pts.length-1][1],3.5,C.red);
+  b+=T(8,58,'Price',{s:7.5,c:C.mute,a:'middle'})+T(160,120,'Time (1 month)',{s:7.5,c:C.mute,a:'middle'});
+  return svg(310,124,b,'Sample one-month chart');
+},
+line_chart(){
+  const v=walk(7,60,60,9,0);for(let i=40;i<48;i++)v[i]+= (i-40)*4;for(let i=48;i<52;i++)v[i]+= (52-i)*7;
+  const mn=Math.min(...v),mx=Math.max(...v);const y=x=>14+(x-mn)/(mx-mn)*80;const pts=v.map((p,i)=>[20+i*4.7,y(p)]);
+  let b=L(18,8,18,98,C.ink,1.1)+L(18,98,300,98,C.ink,1.1)+P(pts,C.pen,1.4);
+  let hi=0;pts.forEach((p,i)=>{if(p[1]<pts[hi][1])hi=i});let lo=0;pts.forEach((p,i)=>{if(p[1]>pts[lo][1])lo=i});
+  b+=L(pts[2][0],pts[2][1]-2,pts[hi][0],pts[hi][1],C.red,1.3)+O(pts[hi][0],pts[hi][1],3.5,C.red)+O(pts[lo][0],pts[lo][1],3.5,C.red)+T(pts[hi][0]+6,pts[hi][1]-2,'high',{s:7.5,c:C.red})+T(pts[lo][0]+6,pts[lo][1]+8,'low',{s:7.5,c:C.red})+T(pts[2][0],pts[2][1]-8,'trend line',{s:7.5,c:C.red});
+  const r=rng(3);pts.forEach((p,i)=>{const vol=6+r()*10+(Math.abs(v[i]-(v[i-1]||v[i]))*1.6);b+=L(p[0],128,p[0],128-Math.min(vol,26),i>=38&&i<=52?C.red:C.pen,1.4)});
+  b+=T(300,136,'volume',{s:7.5,c:C.mute,a:'end'})+T(8,52,'Price',{s:7.5,c:C.mute,a:'middle'});
+  return svg(310,140,b,'Line chart with volume');
+},
+what_notice(){
+  const ks=[[30,24,58,54],[52,48,58,50],[50,46,76,72],[70,66,84,78],[78,74,88,82],[82,80,90,84],[84,82,92,86],[86,60,90,64],[66,64,74,68],[70,42,74,46]];
+  let b=KS(ks,24,26,12);
+  b+=R(10,18,88,74,C.red,1,'none',4)+T(12,104,'3-bar continuation',{s:7.5,c:C.red})+R(98,62,82,34,C.red,1,'none',4)+T(140,112,'shrinking candles',{s:7.5,c:C.red,a:'middle'})+R(178,52,58,48,C.red,1,'none',4)+T(206,124,'3-bar reversal',{s:7.5,c:C.red,a:'middle'})+`<ellipse cx="258" cy="60" rx="28" ry="26" fill="none" stroke="${C.red}" stroke-width="1"/>`+T(258,22,'engulfing',{s:7.5,c:C.red,a:'middle'});
+  return svg(300,128,b,'Candlestick chart with marked patterns');
+},
+channels(){
+  let b=L(10,70,140,20,C.pen,1.2)+L(10,90,140,40,C.pen,1.2)+P([[10,82],[26,68],[34,76],[52,60],[62,68],[80,52],[90,60],[108,42],[118,50],[136,32]],C.ink,1.6)+T(75,108,'Narrow: tight trend',{s:8,a:'middle',c:C.pen});
+  b+=L(165,80,300,20,C.pen,1.2)+L(165,118,300,58,C.pen,1.2)+P([[165,104],[185,72],[198,108],[220,62],[236,98],[256,46],[268,86],[292,32]],C.ink,1.6)+T(232,130,'Wide: volatile swings',{s:8,a:'middle',c:C.pen});
+  return svg(310,136,b,'Narrow and wide channels');
+},
+sma(){
+  const closes=[50,48,46,47,44,42,45,52,56,58,54,60,64,62,66];const ks=[];let pr=52;closes.forEach((c,i)=>{const o=pr;ks.push([o,Math.min(o,c)-3,Math.max(o,c)+3,c]);pr=c});
+  const flip=ks.map(k=>k.map(v=>110-v));const fc=closes.map(c=>110-c);const ma=fc.map((c,i)=>{const s=fc.slice(Math.max(0,i-4),i+1);return s.reduce((a,b)=>a+b)/s.length});
+  let b=KS(flip,20,19,9)+P(ma.map((m,i)=>[20+i*19,m]),C.pen,1.8)+T(298,ma[14]+3,'SMA',{s:9,c:C.pen,a:'end',w:700})+R(108,36,58,46,C.red,1,'none',4)+T(137,30,'crossover',{s:8,c:C.red,a:'middle'});
+  return svg(310,96,b,'Simple moving average crossover');
+},
+rectangle(){
+  const pts=[[8,100],[30,80],[40,86],[70,30],[92,76],[118,30],[140,78],[168,32],[190,76],[212,30],[232,50],[258,14],[286,4]];
+  return svg(300,110,Z(40,24,220,8,C.or,.5)+Z(40,76,220,8,C.te,.5)+P(pts,C.ink,1.6)+T(298,30,'resistance',{s:8,c:C.red,a:'end'})+T(298,92,'support',{s:8,c:C.bull,a:'end'})+T(270,20,'breakout',{s:7.5,c:C.pen,a:'end'}),'Rectangle pattern');
+},
+triangles(){
+  let b=L(30,24,145,24,C.red,1.3)+L(30,92,145,40,C.red,1.3)+P([[6,104],[18,86],[30,92],[48,24],[64,78],[82,24],[98,62],[114,24],[126,48],[140,24],[150,10]],C.ink,1.6)+T(76,118,'Ascending (continuation)',{s:8,a:'middle',c:C.pen});
+  b+=L(170,20,300,72,C.red,1.3)+L(170,96,300,96,C.red,1.3)+P([[170,20],[186,96],[206,36],[224,96],[242,52],[258,96],[272,64],[286,96],[300,80]],C.ink,1.6)+T(235,118,'Descending: wait',{s:8,a:'middle',c:C.pen});
+  return svg(310,124,b,'Triangle patterns');
+},
+flag(){
+  const pts=[[6,40],[20,34],[30,38],[44,28],[56,32],[68,26],[78,30],[92,24],[100,30],[108,62],[114,56],[120,92],[132,78],[140,86],[150,72],[160,80],[170,68],[180,76],[192,66],[200,72],[214,96]];
+  let b=P(pts,C.ink,1.6)+L(120,92,192,66,C.red,1.2)+L(120,74,190,52,C.red,1.2)+T(160,46,'flag',{s:8.5,c:C.red,a:'middle'})+T(112,20,'pole',{s:8.5,c:C.red,a:'middle'})+AR(214,96,226,112,C.bear,1.3);
+  const r=rng(11);for(let i=0;i<44;i++){const x=6+i*5;let h=4+r()*6;if(x>100&&x<130)h=14+r()*12;b+=L(x,140,x,140-h,x>100&&x<130?C.red:C.pen,1.4)}
+  b+=T(240,138,'volume',{s:7.5,c:C.mute});
+  return svg(300,144,b,'Flag pattern');
+},
+hs_course(){
+  let b=P([[6,96],[22,80],[30,86],[46,52],[58,72],[72,22],[86,72],[100,54],[112,74],[128,84],[142,100]],C.ink,1.6)+L(40,73,135,73,C.pen,1,'3 3')+T(46,46,'shoulder',{s:7.5,a:'middle'})+T(72,16,'head',{s:7.5,a:'middle'})+T(100,48,'shoulder',{s:7.5,a:'middle'})+T(118,66,'neckline',{s:7,c:C.pen});
+  const inv=[[165,20],[176,34],[184,28],[196,70],[206,46],[220,96],[234,46],[246,72],[258,46],[270,28],[284,14],[296,4]];
+  b+=P(inv.slice(0,9),C.ink,1.6)+P(inv.slice(8),C.red,1.8)+L(196,46,290,46,C.pen,1,'3 3')+T(196,82,'1',{s:8,a:'middle'})+T(220,108,'2',{s:8,a:'middle'})+T(246,84,'3',{s:8,a:'middle'})+T(296,22,'breakout',{s:7.5,c:C.red,a:'end'});
+  return svg(310,112,b,'Head and shoulders, normal and inverted');
+},
+cup(){
+  let b=`<path d="M10 60 L 40 30 C 60 100, 130 100, 160 34" fill="none" stroke="${C.ink}" stroke-width="1.7"/>`+P([[160,34],[176,52],[190,46],[204,22],[230,6]],C.ink,1.7);
+  b+=L(40,30,206,30,C.mute,1,'3 3')+T(100,96,'cup',{s:8.5,a:'middle',c:C.pen})+T(180,64,'handle',{s:8,a:'middle',c:C.pen})+AR(98,32,98,82,C.red,1)+T(102,62,'cup depth',{s:7.5,c:C.red});
+  b+=Z(206,30,48,22,C.or,.55)+Z(206,-14,48,44,C.te,.45)+T(258,46,'SL under handle low',{s:7.5,c:C.red})+T(258,10,'TP = cup depth',{s:7.5,c:C.bull})+T(258,30,'entry at cup peak',{s:7.5,c:C.ink});
+  return svg(340,104,b,'Cup with handle');
+},
+risk_view(){
+  return svg(310,64,R(4,8,90,46,C.pen,1.2,'none',6)+T(49,28,'Your view',{s:9,a:'middle',w:600})+T(49,40,'of risk',{s:9,a:'middle',w:600})+T(108,36,'+',{s:16,a:'middle',c:C.pen,w:700})+R(122,8,90,46,C.pen,1.2,'none',6)+T(167,28,'Stock\'s',{s:9,a:'middle',w:600})+T(167,40,'measurable risk',{s:8.5,a:'middle',w:600})+T(226,36,'=',{s:16,a:'middle',c:C.pen,w:700})+Z(240,8,66,46,C.or,.45)+R(240,8,66,46,C.red,1.4,'none',6)+T(273,34,'Target stocks',{s:8.5,a:'middle',w:700,c:C.red}),'Risk view equation');
+},
+ct1(){
+  const pts=[[6,100],[20,40],[28,52],[36,24],[46,40],[54,26],[62,44],[70,26],[80,60],[94,86],[106,76],[118,96],[132,80],[146,90],[162,70],[176,80],[196,56],[214,40],[232,22]];
+  return svg(300,112,Z(14,16,250,12,C.or,.6)+P(pts,C.ink,1.7)+AR(214,40,234,20,C.ink,1.5)+T(268,26,'resistance',{s:8.5,c:C.red})+T(268,37,'point',{s:8.5,c:C.red})+T(296,104,'EUR/USD daily',{s:8,a:'end',w:600,c:C.pen}),'Countertrade step 1');
+},
+ct2(){
+  let b=Z(10,22,260,12,C.or,.6)+P([[10,104],[40,74],[54,86],[90,46],[104,58],[140,28]],C.ink,1.7);
+  b+=K(152,30,20,40,30,6)+K(164,30,22,38,31,6)+K(176,31,21,40,30,6)+K(192,26,22,58,54,11);
+  b+=T(164,12,'dojis: market slowing',{s:8,a:'middle',c:C.ink})+AR(214,62,198,50,C.red,1.2)+T(216,66,'bearish engulfing',{s:8,c:C.red})+T(296,104,'EUR/USD daily',{s:8,a:'end',w:600,c:C.pen});
+  return svg(300,112,b,'Countertrade step 2');
+},
+ct3(){
+  let b=Z(4,24,300,10,C.or,.6)+L(150,8,150,118,C.ink,1.2)+T(10,14,'daily',{s:8.5,c:C.pen,w:600})+T(160,14,'4-hour',{s:8.5,c:C.pen,w:600});
+  b+=P([[10,110],[40,62],[64,96],[118,28]],C.ink,1.7)+L(56,96,82,96,C.ink,1)+T(86,99,'HL',{s:8})+L(100,28,126,28,C.ink,1)+T(122,20,'HH',{s:8,a:'end'})+K(132,30,26,58,54,9);
+  const p4=[[160,112],[168,98],[172,104],[180,86],[186,92],[196,72],[202,80],[214,94],[222,74],[232,56],[240,62],[256,30],[266,48],[272,40],[290,66]];
+  b+=P(p4.slice(0,13),C.ink,1.5)+P(p4.slice(12),C.red,1.7)+L(248,48,276,48,C.ink,1,'2 2')+T(276,46,'HL',{s:8})+L(252,30,276,30,C.ink,1)+T(280,30,'HH',{s:8})+L(280,66,300,66,C.red,1.2)+T(300,78,'LL',{s:8.5,c:C.red,a:'end',w:700})+T(296,112,'HL broken',{s:7.5,c:C.red,a:'end'});
+  return svg(310,122,b,'Countertrade step 3');
+},
+ct4(){
+  let b=Z(6,20,214,10,C.or,.6)+P([[6,110],[30,86],[38,92],[64,62],[72,68],[100,24],[118,62]],C.ink,1.7)+L(92,24,112,24,C.ink,1)+T(100,16,'HH',{s:8,a:'middle'})+L(112,62,128,62,C.red,1)+T(130,70,'LL',{s:8,c:C.red});
+  b+=P([[118,62],[132,40]],C.red,1.6)+K(138,40,36,44,42,6)+K(148,40,34,72,68,10)+T(126,32,'LH',{s:8,c:C.red,a:'end'});
+  b+=rrBox(164,42,40,16,46,'short')+L(160,42,206,42,C.ink,1,'2 2')+T(210,30,'SL above the LH',{s:7.5,c:C.red})+T(210,46,'enter on engulfing',{s:7.5})+T(210,80,'TP',{s:7.5,c:C.bull,w:700});
+  b+=Z(6,96,300,8,C.te,.45)+T(306,114,'next strong support: take profit before it',{s:7.5,c:C.mute,a:'end'});
+  return svg(310,120,b,'Countertrade step 4');
+},
+hs_basic(){
+  const pts=[[10,96],[30,78],[42,84],[70,34],[90,72],[96,68],[130,10],[160,70],[168,66],[196,34],[222,72],[236,94],[250,108]];
+  let b=P(pts,C.ink,1.8)+L(60,72,250,72,C.pen,1.4)+T(254,75,'neckline',{s:8.5,c:C.pen})+AR(236,94,250,110,C.red,1.5);
+  b+=Z(48,18,44,11,C.te,.5)+T(70,26,'left',{s:8,a:'middle',w:600})+Z(108,-6,44,11,C.te,.5)+T(130,2,'head',{s:8,a:'middle',w:600})+Z(174,18,44,11,C.te,.5)+T(196,26,'right',{s:8,a:'middle',w:600});
+  return svg(310,116,b,'Head and shoulders');
+},
+hs_inverse(){
+  const pts=[[10,10],[30,30],[36,26],[60,72],[84,40],[112,98],[140,40],[164,74],[190,36],[206,14],[222,40],[250,10],[280,-6]];
+  let b=P(pts,C.ink,1.8)+L(30,40,240,40,C.pen,1.1,'4 3')+Z(46,74,28,8,C.or,.65)+Z(98,100,28,8,C.or,.65)+Z(150,76,28,8,C.or,.65)+T(206,8,'break',{s:8,a:'middle'})+T(226,52,'retest',{s:8})+AR(250,10,272,-8,C.bull,1.4);
+  return svg(300,112,b,'Inverse head and shoulders');
+},
+hs_highrisk(){
+  const pts=[[10,96],[40,60],[60,76],[90,20],[124,82],[146,54]];
+  let b=L(30,64,250,104,C.mute,1,'3 3')+P(pts,C.ink,1.8)+O(146,54,7,C.ink,1.3)+T(134,36,'enter here',{s:8,a:'end'});
+  b+=Z(156,26,40,28,C.or,.6)+Z(156,54,40,58,C.te,.55)+AR(146,54,184,112,C.pen,1.4)+T(200,104,'H&amp;S ✓',{s:8.5,c:C.pen,w:700})+AR(146,54,200,10,C.red,1.2)+T(206,18,'fake H&amp;S',{s:8.5,c:C.red});
+  return svg(290,118,b,'High-risk H&S entry');
+},
+hs_normal(){
+  const pts=[[10,96],[40,56],[60,72],[90,16],[118,72],[140,48],[162,84],[176,74],[196,108]];
+  let b=L(30,72,250,84,C.mute,1,'3 3')+P(pts,C.ink,1.8)+L(90,16,90,72,C.pen,1,'2 2')+T(94,44,'head size',{s:7.5,c:C.pen});
+  b+=Z(182,52,40,24,C.or,.6)+Z(182,76,40,40,C.te,.55)+O(176,74,5,C.ink,1.2)+T(230,66,'SL',{s:8,c:C.red,w:700})+T(230,100,'TP',{s:8,c:C.bull,w:700})+T(176,128,'enter at the neckline retest',{s:7.5,a:'middle'});
+  return svg(290,132,b,'Normal-risk H&S entry');
+},
+br_bull(){
+  const pts=[[8,60],[20,46],[26,56],[40,30],[52,58],[70,110],[86,92],[96,104],[112,58],[128,100],[150,112],[170,70],[186,90],[198,50],[212,28],[232,58],[244,64],[256,56],[278,14]];
+  let b=Z(6,52,282,12,C.or,.6)+P(pts,C.ink,1.7)+AR(198,50,206,34,C.pen,1.3)+T(204,46,'break',{s:8,c:C.pen,a:'end'})+AR(232,46,240,58,C.pen,1.2)+T(246,80,'retest',{s:8,c:C.pen,a:'middle'})+AR(258,52,270,26,C.bull,1.4);
+  return svg(300,118,b,'Bullish break and retest');
+},
+br_bear(){
+  const pts=[[10,10],[24,20],[30,14],[50,46],[60,40],[70,56],[86,30],[100,70],[114,58],[126,80],[140,62],[152,66],[170,108]];
+  return svg(300,116,Z(6,46,190,12,C.or,.6)+P(pts,C.ink,1.7)+AR(100,70,104,84,C.red,1.3)+AR(140,62,142,50,C.red,1.1)+T(146,48,'retest from below',{s:8,c:C.red})+AR(152,66,172,110,C.red,1.4)+T(30,64,'structure point',{s:7.5,c:C.mute}),'Bearish break and retest');
+},
+br_entry(){
+  let b=P([[10,110],[40,70],[50,78],[80,14],[92,28],[100,22],[112,40],[124,48]],C.ink,1.6)+K(132,48,44,52,47,5)+K(140,47,44,52,48,5)+K(148,48,44,53,47,5)+K(160,52,30,54,32,9);
+  b+=rrBox(172,32,52,22,44,'long')+L(168,32,226,32,C.ink,1,'2 2')+T(140,66,'dojis',{s:8,a:'middle'})+T(230,36,'entry',{s:8})+T(230,58,'SL (1)',{s:8,c:C.red})+T(230,6,'TP (2)',{s:8,c:C.bull});
+  return svg(290,116,b,'Break and retest entry');
+},
+sos_basic(){
+  return svg(300,90,P([[40,80],[100,30],[150,64],[210,8],[262,72],[290,46]],C.ink,1.8)+O(210,10,8,C.pen,1.4)+O(262,70,8,C.pen,1.4)+AR(262,72,290,44,C.ink,1.4),'Structure points');
+},
+sos_shift(){
+  const pts=[[20,10],[48,52],[60,40],[96,74],[110,62],[150,96],[162,86],[184,112],[214,62],[236,28]];
+  let b=P(pts.slice(0,8),C.red,1.6)+P(pts.slice(7),C.pen,1.9)+AR(214,62,238,26,C.pen,1.5);
+  [1,2,3,4,5,6].forEach(i=>b+=O(pts[i][0],pts[i][1],3.5,C.red,1.2,C.paper));b+=O(184,112,3.5,C.red,1.2,C.paper);
+  b+=L(156,86,250,86,C.ink,1)+T(254,89,'LH',{s:8.5,w:700})+L(176,112,206,112,C.ink,1)+T(210,115,'LL',{s:8.5,w:700})+T(244,14,'shift of',{s:8,c:C.pen})+T(244,24,'structure',{s:8,c:C.pen})+T(66,24,'structure point',{s:7.5,c:C.mute});
+  b+=T(8,96,"can't have a lower high",{s:7.5,c:C.mute})+T(8,106,'without a lower low',{s:7.5,c:C.mute});
+  return svg(300,120,b,'Shift of structure');
+},
+sos_entry(){
+  let b=P([[10,10],[40,56],[54,44],[80,86],[102,58],[116,74],[130,72]],C.ink,1.6)+L(48,44,140,44,C.ink,1,'2 2')+T(144,47,'LH broken',{s:7.5,c:C.pen});
+  b+=K(138,72,70,78,74,6)+K(148,74,50,78,52,10)+T(116,92,'HL',{s:8,w:700})+rrBox(160,52,40,24,48,'long')+L(156,52,202,52,C.ink,1,'2 2')+T(206,56,'enter on engulfing',{s:7.5})+T(206,78,'SL under the HL',{s:7.5,c:C.red})+T(206,12,'TP at 1:2',{s:7.5,c:C.bull});
+  return svg(300,96,b,'Shift of structure entry');
+},
+sr_valid(){
+  const pts=[[10,110],[24,96],[30,104],[40,112],[56,80],[66,88],[84,62],[100,56],[112,22],[120,30],[128,20],[142,72],[150,64],[164,92],[180,60],[198,26],[216,94],[230,100],[244,90],[262,110],[280,64],[292,28]];
+  let b=Z(6,14,290,12,C.or,.6)+Z(6,108,290,12,C.te,.55)+P(pts,C.ink,1.5);
+  [[40,112],[230,104],[262,112]].forEach(p=>b+=O(p[0],p[1],4,C.bull,1.2));[[120,24],[198,24],[292,24]].forEach(p=>b+=O(p[0],p[1],4,C.red,1.2));
+  b+=O(92,58,11,C.ink,1.2)+K(92,62,56,64,50,5)+T(106,52,'?',{s:12,w:700,c:C.red});
+  return svg(300,126,b,'Valid support and resistance');
+},
+risk_tiers(){
+  const tiers=[['Conservative',0.5,1,'scalpers, lower timeframes',C.te],['Standard',1,2,'the industry approach',C.pen],['High risk',3,5,'small flipping account only',C.or]];const x0=92,w=200,max=5;let b='';
+  tiers.forEach((t,i)=>{const y=12+i*30;b+=T(x0-6,y+11,t[0],{s:9,a:'end',w:700})+`<rect x="${x0}" y="${y}" width="${w}" height="14" rx="3" fill="${C.rule}" opacity=".6"/>`+Z(x0+t[1]/max*w,y,(t[2]-t[1])/max*w,14,t[4],t[4]===C.pen?.35:.75)+T(x0+t[2]/max*w+4,y+11,t[1]+'–'+t[2]+'%',{s:8.5,w:600,c:C.pen})+T(x0,y+24,t[3],{s:7.2,c:C.mute})});
+  [0,1,2,3,4,5].forEach(v=>b+=T(x0+v/max*w,104,v+'%',{s:7,a:'middle',c:C.mute}));
+  return svg(320,108,b,'Risk per trade tiers');
+},
+risk_streak(){
+  let b='';const x0=30;let bal=100;const pts=[[x0,90]];
+  for(let i=1;i<=5;i++){bal*=1.02;pts.push([x0+i*46,90-(bal-100)*6.4])}
+  b+=L(x0,90,x0+5*46,90,C.rule,1);pts.forEach((p,i)=>{b+=O(p[0],p[1],3.5,C.bull,1.3,C.paper)+(i?T(p[0],p[1]-8,'+2%',{s:7.5,a:'middle',c:C.bull}):'')});
+  b+=P(pts,C.bull,1.6)+T(x0+5*46+6,pts[5][1]+3,'≈ +10%',{s:10,w:700,c:C.pen})+T(x0,104,'start',{s:7.5,a:'middle',c:C.mute})+T(x0+5*46,104,'win 5',{s:7.5,a:'middle',c:C.mute});
+  return svg(320,110,b,'Five wins at one percent risk');
+},
+three_step(){
+  const box=(x,t,s,c)=>Z(x,14,78,34,c,.35)+R(x,14,78,34,C.pen,1.3,'none',6)+T(x+39,34,t,{s:10,w:700,a:'middle',c:C.pen})+T(x+39,60,s,{s:7.5,a:'middle',c:C.mute});
+  return svg(300,66,box(6,'Replay','practice on old charts',C.te)+AR(88,31,108,31)+box(111,'Paper','fake money, live market',C.te)+AR(193,31,213,31)+box(216,'Live','only once profitable',C.or),'Replay, paper, live');
+},
+pct_scaling(){
+  const pts=[[30,104],[140,78],[260,30]];
+  let b=`<path d="M20 110 C 120 92, 200 70, 280 18" fill="none" stroke="${C.ink}" stroke-width="1.8"/>`;
+  const lab=[['Start account $1,000','1R = $50'],['Account $1,150','1R = $57.50'],['Account $1,322.50','1R = $66.13']];
+  pts.forEach((p,i)=>{b+=O(p[0],p[1],3.5,C.pen,1.4,C.paper)+T(p[0]+(i===2?-6:6),p[1]-(i===2?2:10),lab[i][0],{s:8,c:C.pen,w:600,a:i===2?'end':'start'})+T(p[0]+(i===2?-6:6),p[1]+(i===2?10:2),lab[i][1],{s:7.5,c:C.red,a:i===2?'end':'start'})});
+  b+=T(90,98,'+3R = +$150',{s:7.5,c:C.bull,w:600})+T(196,64,'+3R = +$172.50',{s:7.5,c:C.bull,w:600})+T(10,12,'Risk per trade = 5% of the account',{s:8.5,c:C.red,w:700});
+  return svg(300,120,b,'Percentage based scaling');
+},
+golden(){
+  const u=16,ox=60,oy=6;const X=v=>ox+v*u,Y=v=>oy+v*u;
+  const sq=[[0,0,8],[8,0,5],[10,5,3],[8,6,2],[8,5,1],[9,5,1]];
+  let b=Z(X(0),Y(0),13*u,8*u,C.or,.12);
+  sq.forEach(([x,y,n])=>{b+=R(X(x),Y(y),n*u,n*u,C.ink,1.1,'none',0);if(n>1)b+=T(X(x+n/2),Y(y+n/2)+4,String(n),{s:n>=5?13:9,a:'middle',w:700,c:C.mute})});
+  const arcs=[[0,8,8,0,8],[8,0,13,5,5],[13,5,10,8,3],[10,8,8,6,2],[8,6,9,5,1],[9,5,10,6,1]];
+  let d=`M${X(0)} ${Y(8)}`;arcs.forEach(([x1,y1,x2,y2,r])=>d+=` A${r*u} ${r*u} 0 0 1 ${X(x2)} ${Y(y2)}`);
+  b+=`<path d="${d}" fill="none" stroke="${C.red}" stroke-width="2.2" stroke-linecap="round"/>`;
+  b+=T(X(6.5),Y(8)+16,'13 wide ÷ 8 tall ≈ 1.618, the golden ratio',{s:8.5,a:'middle',c:C.pen,w:600});
+  b+=T(X(13)+6,Y(2.5),'1, 1, 2, 3,',{s:8,c:C.mute})+T(X(13)+6,Y(2.5)+11,'5, 8, 13…',{s:8,c:C.mute});
+  return svg(340,156,b,'Golden rectangle and spiral');
+},
+fib_dow(){
+  const pts=[[10,110],[22,100],[30,104],[48,70],[56,76],[78,18],[96,48],[104,42],[118,76],[136,58],[146,70],[164,46],[174,62],[184,76],[200,52]];
+  let b=FIBT(78,300,18,110,[0,.236,.382,.5,.618,.786,1],{anchor:[[10,110],[78,18]],hi:[.382,.618]});
+  b+=P(pts,C.ink,1.7)+T(220,68,'Dow Theory zone',{s:7.5,a:'middle',c:C.ink,w:600});
+  return svg(310,116,b,'Fibonacci and Dow Theory');
+},
+fib_zones(){
+  const y=v=>12+v*110;
+  let b=FIBT(90,300,y(0),y(1),[0,.382,.5,.618,.786,1],{anchor:[[20,y(1)],[90,y(0)]],names:{0:'0 · swing high',1:'1 · swing low'},bands:{0.382:[C.te,.35],0.5:[C.or,.5],0.618:[C.red,.18]}});
+  b+=P([[20,y(1)],[90,y(0)],[130,y(.55)],[150,y(.45)],[175,y(.6)]],C.ink,1.7);
+  b+=T(225,y(.44)+3,'shallow',{s:7.5,a:'middle'})+T(225,y(.56)+3,'golden',{s:7.5,a:'middle',w:700})+T(225,y(.70)+3,'deep',{s:7.5,a:'middle'});
+  return svg(310,128,b,'Fibonacci entry zones');
+},
+fib_ext(){
+  const A=[40,160],B=[110,90],Cc=[150,125];const yE=v=>125-70*v;
+  let b=FIBT(150,300,yE(0),yE(1),[0,1,1.618],{names:{0:'0 · pullback low (C)',1:'1.0 · first target',1.618:'1.618 · strong trend'},ext:true});
+  b+=P([A,B,Cc],C.ink,1.8)+P([Cc,[230,yE(1)],[270,yE(1.618)]],C.pen,1.4,'3 3');
+  b+=O(A[0],A[1],3,C.ink,1.2,C.ink)+O(B[0],B[1],3,C.ink,1.2,C.ink)+O(Cc[0],Cc[1],3,C.ink,1.2,C.ink)+O(230,yE(1),3,C.bull,1.2,C.bull);
+  b+=T(36,172,'A',{s:9,w:700})+T(114,86,'B',{s:9,w:700})+T(146,140,'C',{s:9,w:700})+T(224,yE(1)-4,'D',{s:9,w:700,a:'end',c:C.bull});
+  b+=AR(22,125,22,92,C.mute,1)+AR(22,125,22,158,C.mute,1)+T(26,128,'100 pts',{s:7.5,c:C.mute});
+  b+=AR(140,92,140,57,C.mute,1)+AR(140,92,140,123,C.mute,1)+T(136,72,'100 pts',{s:7.5,c:C.mute,a:'end'});
+  b+=T(64,152,'1 · measure the impulse',{s:7.5,c:C.red})+T(306,142,'2 · copy the distance from C',{s:7.5,c:C.red,a:'end'});
+  return svg(310,176,b,'Fibonacci extension');
+},
+flip_sr(){
+  return svg(300,80,Z(20,32,220,12,C.te,.55)+P([[20,76],[50,56],[78,34],[100,52],[120,64],[150,30],[172,10],[192,38],[212,30],[238,8]],C.ink,1.6)+AR(226,18,244,4,C.bull,1.3)+T(60,26,'resistance',{s:7.5,c:C.mute})+T(196,56,'now support',{s:7.5,c:C.bull,w:600}),'Resistance flips to support');
+},
+fib_cluster(){
+  let b=FIBT(100,300,30,150,[0,.382,1],{color:C.pen,prefix:'swing 1 · ',left:true});
+  b+=FIBT(210,300,4,120,[0,.618,1],{color:C.or,prefix:'swing 2 · '});
+  b+=Z(100,73,200,6,C.red,.25);
+  b+=P([[30,150],[100,30],[140,120],[210,4],[235,76],[280,40]],C.ink,1.8)+O(235,76,4,C.red,1.4);
+  b+=T(30,170,'swing 1 at 0.382 and swing 2 at 0.618 land on the same price: a cluster',{s:7.5,c:C.red,w:600});
+  return svg(310,176,b,'Fibonacci cluster');
+},
+elliott(){
+  const p=[[30,104],[90,50],[130,84],[200,14],[236,44],[290,0]];
+  let b=FIBT(90,175,50,104,[0,.5,.618,1],{color:C.mute,anchor:[p[0],p[1]],small:true})+P([p[0],p[1]],C.ink,1.8)+P([p[1],p[2]],C.red,1.8)+P([p[2],p[3]],C.ink,1.8)+P([p[3],p[4]],C.red,1.8)+AR(p[4][0],p[4][1],p[5][0],p[5][1],C.ink,1.8);
+  [['1',90,42],['2',130,98],['3',200,8],['4',236,58],['5',296,10]].forEach(([s,x,y])=>b+=T(x,y,s,{s:10,w:700,a:'middle',c:s==='2'||s==='4'?C.red:C.pen}));
+  return svg(320,110,b,'Elliott wave');
+},
+jc_bias(){
+  const pts=[[10,120],[60,74],[76,88],[130,40],[150,56],[200,12],[214,24],[250,0]];
+  return svg(300,128,`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${C.te}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>`+AR(214,24,252,-2,C.te,3,10)+T(10,10,'1hr bullish bias',{s:10,w:700})+T(10,24,'9–11 AM New York (UTC−4) · NASDAQ',{s:8,c:C.mute})+T(160,100,'only look for longs',{s:8.5,c:C.bull,w:600}),'One hour bullish bias');
+},
+jc_entry(){
+  const y1=10,y0=120;const y=v=>y0-(y0-y1)*v;
+  let b=FIBT(30,300,y(0),y(1),[0,.5,1],{outsideLeft:true,bands:{0:[C.te,.14]}});
+  b+=FIBT(150,240,y(0),y(.85),[.5],{color:C.or,prefix:'5m swing · ',small:true});
+  b+=T(30,y(.32),'discount zone',{s:8,c:C.mute});
+  const pts=[[40,y(1)],[80,y(.55)],[110,y(.85)],[150,y(0)],[185,y(.42)],[200,y(.32)],[218,y(.5)],[236,y(.34)]];
+  b+=P(pts,C.ink,1.7)+T(110,y(.85)-6,'5m HL',{s:8,a:'middle',c:C.red,w:700})+T(150,y(0)+12,'5m LL',{s:8,a:'middle',c:C.red,w:700});
+  b+=Z(190,y(.36),70,10,C.or,.7)+T(225,y(.18),'order block',{s:7.5,a:'middle',c:C.ink});
+  b+=K(250,y(.34),y(.52),y(.36),y(.5),9)+AR(268,y(.8),254,y(.55),C.pen,1.2)+T(270,y(.82),'entry',{s:8,c:C.pen,w:700});
+  return svg(320,132,b,'JadeCap five minute entry');
+},
+one_br(){
+  return svg(300,80,Z(10,40,280,8,C.or,.55)+P([[10,72],[60,40],[90,70],[150,44],[168,36],[190,40],[204,46],[230,26],[260,10]],C.ink,1.8)+AR(230,26,262,8,C.bull,1.5)+T(168,30,'break',{s:8,a:'middle',c:C.pen})+T(204,62,'retest',{s:8,a:'middle',c:C.pen})+T(266,18,'continue',{s:8,c:C.bull}),'Break and retest');
+}
+};
+
+function FIBT(x1,x2,y0,y1,levels,o={}){
+  const COL={0:C.mute,0.236:C.red,0.382:C.or,0.5:C.bull,0.618:C.te,0.786:C.pen,1:C.mute,1.618:C.pen};
+  const yy=v=>y0+(y1-y0)*v;const sorted=[...levels].sort((a,b)=>a-b);let b='';
+  for(let i=0;i<sorted.length-1;i++){const v=sorted[i],w=sorted[i+1];const bd=o.bands&&o.bands[v];
+    const col=bd?bd[0]:(o.color||COL[v]||C.pen);const op=bd?bd[1]:(o.color?.06:.09);
+    b+=Z(x1,Math.min(yy(v),yy(w)),x2-x1,Math.abs(yy(w)-yy(v)),col,op)}
+  if(o.bands&&o.bands[sorted[sorted.length-1]]){}
+  if(o.anchor)b+=L(o.anchor[0][0],o.anchor[0][1],o.anchor[1][0],o.anchor[1][1],C.mute,1,'2 3');
+  levels.forEach(v=>{const col=o.color||COL[v]||C.pen;const yv=yy(v);
+    b+=L(x1,yv,x2,yv,col,v===0||v===1?1.2:1);
+    const name=(o.prefix||'')+((o.names&&o.names[v])||String(v));const sz=o.small?6.8:7.5;
+    if(o.outsideLeft)b+=T(x1-4,yv+3,name,{s:sz+.5,a:'end',c:col,w:600});
+    else if(o.left)b+=T(x1+3,yv-2.5,name,{s:sz,c:col,w:600});
+    else b+=T(x2-3,yv-2.5,name,{s:sz,a:'end',c:col,w:600});});
+  return b;
+}
+function changeFig(up){
+  const H=100,w=96;
+  const sets=[
+    {pts:[[6,86],[22,62],[32,72],[50,40],[60,54],[76,30],[92,80]],lines:[[54,54,96,54]],lab:[[94,90,'lower low']]},
+    {pts:[[6,86],[22,60],[32,70],[52,36],[66,76],[78,58],[94,90]],lines:[[56,70,96,70],[40,36,90,36]],lab:[[66,92,'LL then LH']]},
+    {pts:[[6,86],[24,56],[34,66],[54,30],[64,46],[76,40],[92,72]],lines:[[46,30,90,30]],lab:[[88,22,'lower high']]}
+  ];
+  let b='';sets.forEach((s,i)=>{const ox=i*(w+8);let pts=s.pts.map(p=>[p[0]+ox,p[1]]);if(up)pts=mirrorPts(pts,H);
+    b+=P(pts,C.ink,1.6)+P(pts.slice(-2),up?C.bull:C.red,2);
+    s.lines.forEach(l=>{let y1=up?H-l[1]:l[1];b+=L(l[0]+ox,y1,l[2]+ox,y1,C.mute,1,'2 2')});
+    b+=T(ox+w/2,H+12,'Type '+(i+1),{s:8.5,a:'middle',w:700,c:C.pen});
+    const lab=up?['higher high','HH then HL','higher low'][i]:s.lab[0][2];b+=T(ox+w/2,H+22,lab+' first',{s:7.5,a:'middle',c:up?C.bull:C.red});
+  });
+  return svg(310,H+26,b,up?'Trend change down to up':'Trend change up to down');
+}
+function patternFig(ks,dir,slY){
+  // ks: bullish candles in y coords (0..70). Draw bull on left, mirrored bear on right.
+  const H=70,n=ks.length,dx=16,wbox=n*dx+20;const lx=20,rx=170;
+  const sl=Math.max(...ks.map(k=>k[2]))+6;
+  let b=KS(ks,lx,dx,10)+L(lx-8,sl,lx+(n-1)*dx+8,sl,C.red,1.2,'3 2')+T(lx+(n-1)*dx+12,sl+3,'SL',{s:8,c:C.red,w:700})+T(lx+(n-1)*dx+12,ks[n-1][3]+3,'buy',{s:8,c:C.bull,w:700});
+  const mk=mirrorK(ks,H+4);const sl2=H+4-sl;
+  b+=KS(mk,rx,dx,10)+L(rx-8,sl2,rx+(n-1)*dx+8,sl2,C.red,1.2,'3 2')+T(rx+(n-1)*dx+12,sl2+3,'SL',{s:8,c:C.red,w:700})+T(rx+(n-1)*dx+12,mk[n-1][3]+3,'sell',{s:8,c:C.bear,w:700});
+  b+=T(lx+(n-1)*dx/2,H+18,'bullish',{s:7.5,a:'middle',c:C.mute})+T(rx+(n-1)*dx/2,H+18,'bearish',{s:7.5,a:'middle',c:C.mute})+L(150,4,150,H+6,C.rule,1);
+  return svg(300,H+22,b,'Candlestick pattern, bullish and bearish');
+}
+
+/* ================= COVER ART ================= */
+function coverArt(){
+  const ks=[[70,60,78,74],[74,66,86,82],[82,72,90,76],[76,58,80,62],[62,52,70,56],[56,40,60,44],[44,42,58,52],[52,30,56,34],[34,20,40,24],[24,26,36,30],[30,12,34,14]];
+  let b='';ks.forEach((k,i)=>{const x=20+i*24,up=k[3]<k[0];const col=up?'var(--hl-teal)':'var(--cover-accent)';b+=`<line x1="${x}" y1="${k[1]}" x2="${x}" y2="${k[2]}" stroke="${col}" stroke-width="1.6"/><rect x="${x-6}" y="${Math.min(k[0],k[3])}" width="12" height="${Math.max(Math.abs(k[3]-k[0]),2)}" fill="${col}" rx="1.5"/>`});
+  b+=`<polyline points="${ks.map((k,i)=>(20+i*24)+','+(k[3]+4)).join(' ')}" fill="none" stroke="var(--cover-ink)" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+  return `<svg viewBox="0 0 280 100" aria-hidden="true">${b}</svg>`;
+}
+
+/* ================= BUILD ================= */
+const tpl=document.getElementById('src').content;
+const chapters=[...tpl.querySelectorAll('section.ch')].map((s,i)=>({el:s,title:s.dataset.title,part:s.dataset.part,src:s.dataset.src,kind:s.dataset.kind||'ch'}));
+let num=0;chapters.forEach(c=>{if(c.kind==='ch'){num++;c.num=num}});
+chapters.forEach(c=>c.el.querySelectorAll('.fig').forEach(fg=>{const fn=FIG[fg.dataset.fig];if(fn){fg.innerHTML=fn()+(fg.dataset.cap?`<div class="cap">${fg.dataset.cap}</div>`:'')}}));
+
+let pf=null,pages=[],chapterStart={},current=0;
+const measure=document.getElementById('measure');
+
+function pageShell(pageNo,runTitle,cls){
+  const p=document.createElement('div');p.className='page'+(cls?' '+cls:'');
+  p.innerHTML=`<div class="in"><div class="hd"><span>No. <b>${String(pageNo).padStart(3,'0')}</b></span><span>${runTitle||''}</span></div><div class="pc"></div></div>`;
+  return p;
+}
+const over=pc=>{if(pc.scrollHeight>pc.clientHeight+1)return true;const l=pc.lastElementChild;if(!l)return false;const mb=parseFloat(getComputedStyle(l).marginBottom)||0;return (l.getBoundingClientRect().bottom+mb)-pc.getBoundingClientRect().top>pc.clientHeight-2;};
+
+function paginate(dims){
+  measure.innerHTML='';measure.style.width=dims.w+'px';
+  const out=[];
+  const newPage=(title,cls)=>{const p=pageShell(out.length,title,cls);p.style.width=dims.w+'px';p.style.height=dims.h+'px';p.style.position='relative';p.style.setProperty('--fs',dims.fs+'px');if(out.length%2===0)p.classList.add('even');measure.appendChild(p);out.push(p);return p.querySelector('.pc')};
+  // cover
+  const cover=document.createElement('div');cover.className='page cover';cover.dataset.density='hard';
+  cover.innerHTML=`<div class="in"><div class="cv"><div class="kick">PPP Learning Journal · 2026–27</div><h1>Investing, Accounting, <em>and</em> Trading</h1><div class="sub">The Full Learning Journal</div><div class="art">${coverArt()}</div><div class="by">by Taj Qusous<small>FROM ZERO TO MY FIRST STRATEGY</small></div></div></div>`;
+  out.push(cover);
+  const flow=(ch)=>{
+    const run=ch.kind==='ch'?`${ch.num} · ${ch.title}`:ch.title;
+    let pc=newPage(run);ch.startIndex=out.length-1;
+    const op=document.createElement('div');op.className='opener';
+    op.innerHTML=`<div class="part">${ch.part}</div>${ch.kind==='ch'?`<div class="num">${String(ch.num).padStart(2,'0')}</div>`:''}<h2>${ch.title}</h2><div class="src">${ch.src}</div>`;
+    pc.appendChild(op);
+    const blocks=[...ch.el.children].map(n=>n.cloneNode(true));
+    for(let bi=0;bi<blocks.length;bi++){
+      const bl=blocks[bi];pc.appendChild(bl);
+      if(!over(pc))continue;
+      // split lists
+      if(pc.children.length===1)continue; // alone on a page: accept
+      if((bl.tagName==='UL'||bl.tagName==='OL')&&bl.children.length>1){
+        pc.removeChild(bl);const part=bl.cloneNode(false);pc.appendChild(part);const items=[...bl.children];let k=0;
+        while(k<items.length){part.appendChild(items[k]);if(over(pc)){if(pc.children.length===1&&k===0){k++;break}part.removeChild(items[k]);break}k++}
+        if(part.children.length===0)pc.removeChild(part);
+        const rest=bl.cloneNode(false);items.slice(k).forEach(it=>rest.appendChild(it));
+        if(bl.tagName==='OL'&&part.children.length)rest.setAttribute('start',(+(bl.getAttribute('start')||1))+k);
+        if(k>=items.length)continue;
+        const carried=takeTrailingHeadings(pc);pc=newPage(run);carried.forEach(h=>pc.appendChild(h));
+        blocks.splice(bi+1,0,rest);continue;
+      }
+      pc.removeChild(bl);
+      const carried=takeTrailingHeadings(pc);
+      pc=newPage(run);carried.forEach(h=>pc.appendChild(h));pc.appendChild(bl);
+      if(over(pc)&&bl.querySelector&&bl.querySelector('svg')){bl.querySelector('svg').style.maxHeight=(pc.clientHeight*0.7)+'px'}
+    }
+  };
+  function takeTrailingHeadings(pc){const c=[];while(pc.lastElementChild&&/^H[34]$/.test(pc.lastElementChild.tagName)&&pc.children.length>1){c.unshift(pc.lastElementChild);pc.removeChild(pc.lastElementChild)}return c}
+  const intro=chapters.filter(c=>c.kind==='intro'),body=chapters.filter(c=>c.kind!=='intro');
+  intro.forEach(flow);
+  // TOC: 2 pages
+  const tocA=newPage('Contents'),tocB=newPage('Contents');const tocStart=out.length-2;
+  body.forEach(flow);
+  // pad so total (with back cover) is even
+  const back=document.createElement('div');back.className='page cover';back.dataset.density='hard';
+  back.innerHTML=`<div class="in"><div class="cv"><div class="kick">End of journal</div><h1 style="font-size:1.9em">Build the foundation first.<br><em>Then trade.</em></h1><div class="sub">Written, studied and charted by Taj Qusous for the PPP Learning Project at ACS, 2026–27.</div><div class="art">${coverArt()}</div><div class="by">Taj Qusous<small>INVESTING · ACCOUNTING · TRADING</small></div></div></div>`;
+  out.push(back);
+  // build TOC
+  const mk=(c)=>`<a data-go="${c.startIndex}"><span class="i">${c.num?String(c.num).padStart(2,'0'):'·'}</span><span class="t">${c.title}</span><span class="d"></span><span class="pg">${c.startIndex}</span></a>`;
+  let parts=[];body.forEach(c=>{const last=parts[parts.length-1];if(!last||last.name!==c.part)parts.push({name:c.part,items:[c]});else last.items.push(c)});
+  const html=parts.map(p=>`<div class="p">${p.name}</div>`+p.items.map(mk).join(''));
+  const half=Math.ceil(parts.length/2);
+  tocA.innerHTML=`<div class="toc"><h2>Contents</h2>${intro.map(mk).join('')}${html.slice(0,half).join('')}</div>`;
+  tocB.innerHTML=`<div class="toc">${html.slice(half).join('')}</div>`;
+  // if TOC overflows, shift split
+  if(over(tocA)&&half>1){tocA.innerHTML=`<div class="toc"><h2>Contents</h2>${intro.map(mk).join('')}${html.slice(0,half-1).join('')}</div>`;tocB.innerHTML=`<div class="toc">${html.slice(half-1).join('')}</div>`}
+  chapters.forEach(c=>chapterStart[c.title]=c.startIndex);
+  out.forEach(p=>{p.style.position='';p.style.width='';p.style.height=''});
+  measure.innerHTML='';
+  return out;
+}
+
+function dims(){
+  const vw=window.innerWidth-32, vh=window.innerHeight-120;const ratio=1.414;
+  const two=vw>=760;let w=two?Math.min(vw/2,vh/ratio):Math.min(vw,vh/ratio);w=Math.max(260,Math.floor(Math.min(w,560)));
+  const h=Math.floor(w*ratio);return{w,h,two,fs:+(w/440*12.6).toFixed(2)};
+}
+let lastKey='';
+function build(){
+  const d=dims();const key=d.w+'x'+d.two;if(key===lastKey)return;lastKey=key;
+  const keep=pf?pf.getCurrentPageIndex():0;
+  if(pf){try{pf.destroy()}catch(e){}pf=null}
+  const wrap=document.getElementById('bookwrap');wrap.innerHTML='';
+  pages=paginate(d);
+  let fr=document.getElementById('fsrule');if(!fr){fr=document.createElement('style');fr.id='fsrule';document.head.appendChild(fr)}
+  fr.textContent='.page{--fs:'+d.fs+'px}';
+  pages.forEach(p=>p.style.setProperty('--fs',d.fs+'px'));
+  const el=document.createElement('div');el.id='book';el.style.width=(d.two?d.w*2:d.w)+'px';el.style.height=d.h+'px';wrap.appendChild(el);
+  pages.forEach(p=>el.appendChild(p));
+  pf=new St.PageFlip(el,{width:d.w,height:d.h,size:'fixed',usePortrait:true,showCover:true,maxShadowOpacity:.35,mobileScrollSupport:false,flippingTime:650,drawShadow:true,startPage:Math.min(keep,pages.length-1)});
+  pf.loadFromHTML(el.querySelectorAll('.page'));
+  pf.on('flip',e=>{current=e.data;update()});
+  current=pf.getCurrentPageIndex();
+  el.addEventListener('click',ev=>{const a=ev.target.closest('[data-go]');if(a){ev.preventDefault();ev.stopPropagation();pf.flip(+a.dataset.go)}},true);
+  fillJump();update();
+}
+function fillJump(){
+  const s=document.getElementById('jump');
+  s.innerHTML='<option value="0">Cover</option>'+chapters.map(c=>`<option value="${c.startIndex}">${c.num?c.num+'. ':''}${c.title}</option>`).join('');
+}
+function update(){
+  const total=pages.length;document.getElementById('count').textContent=current===0?`Cover · ${total-1} pages`:`Page ${current} / ${total-1}`;
+  const s=document.getElementById('jump');let best=0;[...s.options].forEach((o,i)=>{if(+o.value<=current)best=i});s.selectedIndex=best;
+  document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current>=total-1;
+}
+document.getElementById('prev').onclick=()=>pf&&pf.flipPrev();
+document.getElementById('next').onclick=()=>pf&&pf.flipNext();
+document.getElementById('jump').onchange=e=>pf&&pf.flip(+e.target.value);
+document.addEventListener('keydown',e=>{if(!pf||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev()});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,250)});
+const start=()=>{if(!window.St){document.getElementById('bookwrap').innerHTML='<div class="loading">The page-flip library didn\'t load. Check your connection and reload.</div>';return}build()};
+const faces=['400 13px Inter','600 13px Inter','italic 400 13px Inter','700 13px "Bricolage Grotesque"','800 13px "Bricolage Grotesque"','400 13px "JetBrains Mono"','600 13px "JetBrains Mono"'];
+const fontsIn=document.fonts&&document.fonts.load?Promise.all(faces.map(x=>document.fonts.load(x).catch(()=>{}))).then(()=>document.fonts.ready):Promise.resolve();
+Promise.race([fontsIn,new Promise(r=>setTimeout(r,4000))]).then(start);
+})();
+</script>
+
+</html>
